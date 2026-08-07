@@ -34,6 +34,17 @@ class CIFAR100Dataset(BaseImageDataset):
         image, _ = self.base_dataset[int(row["data_idx"])]
         return image.convert("RGB")
 
+    def clone_with_transform(self, transform) -> "CIFAR100Dataset":
+        # BaseImageDataset.clone_with_transform calls
+        # self.__class__(manifest=..., transform=...), which cannot construct this
+        # subclass: base_dataset is required. Without this override the CIFAR-100
+        # quick-start run crashes in trainer._build_eval_view_dataset.
+        return CIFAR100Dataset(
+            manifest=self.manifest.copy(),
+            base_dataset=self.base_dataset,
+            transform=transform,
+        )
+
 
 def prepare_cifar100_splits(
     root: str | Path,
