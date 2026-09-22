@@ -1,6 +1,8 @@
+> Historical draft package. Not published, accepted, submitted or peer-reviewed. Venue targets below are aspirations, not credentials; the repository README describes the supported result scope.
+
 # TrustQueryNet Paper Package Manifest
 
-This package is the paper-facing documentation set for the corrected Q1-oriented TrustQueryNet study.
+This package is the paper-facing documentation set for the experimental TrustQueryNet study.
 
 ## Included files
 
