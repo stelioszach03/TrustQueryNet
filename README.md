@@ -9,6 +9,7 @@ An experimental image-classification pipeline for studying label repair, uncerta
 - Configurable `timm` backbones and PyTorch training, label-noise injection and data splits.
 - MC dropout, temperature scaling, acquisition strategies and selective-prediction metrics.
 - Multiseed aggregation, paired comparisons and scripts for HAM10000/ISIC data preparation.
+- [Complete Hamming-radius candidate search](docs/OVERLAP_SEARCH_V2.md) for future image audits, tested against brute force; explicit legacy mode preserves the historical incomplete screen. No new complete image-audit result is claimed.
 
 ## Recorded evidence
 
@@ -41,7 +42,7 @@ Tests use small CPU fixtures. They do not reproduce the full study or download m
 - Label corruption and trusted repair are simulated, not real expert relabeling.
 - Five main seeds, three reference seeds and one backbone/dataset pair limit inference; no comparison with every established noisy-label method.
 - Recorded runs did not enforce cuDNN determinism. Seeds alone do not guarantee bitwise reproduction.
-- Near-duplicate cross-dataset candidates were counted but not adjudicated, so external leakage has not been excluded.
+- The historical audit reported zero byte-identical encoded files; decoded-pixel and lesion overlap were not measured. Its 14,185 unadjudicated dHash candidates come from a non-exhaustive shared-prefix screen that excludes distance zero. A [recovered CSV audit](docs/OVERLAP_METADATA_AUDIT_2026-09-24.md) reconciles candidate counts and mappings, but external metadata lacks lesion IDs and external leakage has not been excluded.
 - MC-dropout predictions now align sample IDs across shuffled passes and restore module modes on failure. This code fix does not retrospectively rerun or validate historical result tables.
 
 [MIT license](LICENSE). Dataset and pretrained-weight terms remain separate.

@@ -1,0 +1,74 @@
+{
+  "audit_source_sha256": "ce92d5960bd32c693490b282bf79dd648e8915ce7c280340d3706a5b3901e9db",
+  "checks": [
+    "row/schema/unique image IDs",
+    "candidate pair/cardinality/distance/split consistency",
+    "candidate labels and group IDs reconcile with existing loader rules",
+    "UNK exclusion and SCC-to-akiec mapping reproduce historical external count",
+    "explicit lesion identifier availability; no fallback image ID treated as lesion ID"
+  ],
+  "excluded": [
+    "image decoding",
+    "diagnostic adjudication",
+    "patient identity inference",
+    "model training or performance recomputation",
+    "claim of absent leakage"
+  ],
+  "external_mapping": {
+    "AK": "akiec",
+    "BCC": "bcc",
+    "BKL": "bkl",
+    "DF": "df",
+    "MEL": "mel",
+    "NV": "nv",
+    "SCC": "akiec",
+    "UNK": null,
+    "VASC": "vasc"
+  },
+  "frozen_at": "2026-09-24T03:06:34.135274+00:00",
+  "ham_mapping": {
+    "Basal cell carcinoma": "bcc",
+    "Dermatofibroma": "df",
+    "Melanoma, NOS": "mel",
+    "Nevus": "nv",
+    "Pigmented benign keratosis": "bkl",
+    "Solar or actinic keratosis": "akiec",
+    "Squamous cell carcinoma, NOS": "akiec"
+  },
+  "ham_vascular_rule": "Unmapped diagnosis_3 and case-insensitive 'Vascular' substring in diagnosis_2 maps to vasc, matching existing loader.",
+  "inputs": [
+    {
+      "bytes": 2509041,
+      "file": "HAM10000_metadata.csv",
+      "sha256": "e39478d4eb8e59991169c8f84f806222f8f6df9ce14c0ddc1e6bc0dbddcdfa6b"
+    },
+    {
+      "bytes": 293638,
+      "file": "ISIC_2019_Test_Metadata.csv",
+      "sha256": "1424022e92b6db4baae0b6e89bb7d4e71689a7ddaabc37c4922c92766dd69670"
+    },
+    {
+      "bytes": 464810,
+      "file": "ISIC_2019_Test_GroundTruth.csv",
+      "sha256": "2efa18419283a388080c97a02d2341de4fcb7fd696cf8d966f1534eed90155fe"
+    },
+    {
+      "bytes": 1227425,
+      "file": "near_duplicate_candidates.csv",
+      "sha256": "1284f5855d7a7645c349484a81fbb80036075af09063d4ec28574a4951fec65c"
+    },
+    {
+      "bytes": 419,
+      "file": "overlap_report.json",
+      "sha256": "776752781c01055d6721c47a98e0767900abb2a507f90d8be8424d7e93c85da5"
+    }
+  ],
+  "loader_sources": {
+    "trustquerynet/data/ham10000_isic.py": "ab7849389af619811635e45a07441d37584e2f92773758b709a3f29b98c1a6f7",
+    "trustquerynet/data/isic2019.py": "05f587e8d33abda5fbe24bb9133d87b8a4c111e4e023145432df3de790fb17dd"
+  },
+  "outputs": "Aggregate counts, fixed mappings, input/source hashes only. No raw identifiers or demographics.",
+  "protocol": "trustquery-recovered-metadata-consistency-v1",
+  "sha256": "b5bb075e5808e01de2a87330b2247dc341caa9977c447a4f100aa2f0caf9c9ad",
+  "source_commit": "46f8311d74ce2e4709b9d6700591d474890d9d39"
+}
