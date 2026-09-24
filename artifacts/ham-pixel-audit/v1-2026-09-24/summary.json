@@ -1,0 +1,99 @@
+{
+  "attempted_images": 10015,
+  "canonical_geometry_counts": {
+    "600x450": 10015
+  },
+  "canonical_pixel_equality": {
+    "cross_split_groups": 0,
+    "cross_split_pairs": {},
+    "equal_hash_groups": 2,
+    "equal_hash_pairs": 2,
+    "excess_copies": 2,
+    "groups_with_distinct_metadata_lesion_ids": 0,
+    "images_in_equal_hash_groups": 4,
+    "unique_hashes": 10013
+  },
+  "completed_at_utc": "2026-09-24T11:30:24.523371+00:00",
+  "cross_isic_measured": false,
+  "decoded_images": 10015,
+  "dhash_computed_images": 10015,
+  "dhash_radius_screen_performed": false,
+  "elapsed_seconds": 9.570951582980342,
+  "encoded_equality": {
+    "cross_split_groups": 0,
+    "cross_split_pairs": {},
+    "equal_hash_groups": 0,
+    "equal_hash_pairs": 0,
+    "excess_copies": 0,
+    "groups_with_distinct_metadata_lesion_ids": 0,
+    "images_in_equal_hash_groups": 0,
+    "unique_hashes": 10015
+  },
+  "error_images": 0,
+  "error_type_counts": {},
+  "format_counts": {
+    "JPEG": 10015
+  },
+  "freeze_sha256": "509a66d45f7a728daea66bf088b851c1391ad2e4a16827d85b0c1b62dcfbe92c",
+  "icc_profile_images": 0,
+  "inputs": {
+    "extraction_receipt_sha256": "6b64c0dca66d779eee640009a54832cf2a706d15ac941f398f777bb368822fbb",
+    "image_count": 10015,
+    "image_inventory_sha256": "59a78ebab22504ef9d2d802a0df06a9ac6d9dbcc9cdedb2e545906d289658dd7",
+    "metadata_fields": [
+      "isic_id",
+      "attribution",
+      "copyright_license",
+      "age_approx",
+      "anatom_site_1",
+      "anatom_site_2",
+      "anatom_site_3",
+      "anatom_site_general",
+      "anatom_site_special",
+      "concomitant_biopsy",
+      "diagnosis_1",
+      "diagnosis_2",
+      "diagnosis_3",
+      "diagnosis_confirm_type",
+      "image_type",
+      "lesion_id",
+      "melanocytic",
+      "sex"
+    ],
+    "metadata_sha256": "e39478d4eb8e59991169c8f84f806222f8f6df9ce14c0ddc1e6bc0dbddcdfa6b",
+    "split_sha256": "cbd1058f68e8e32ffe538a2d96bba2b26e90c73d23072ef48a255adb685d886f",
+    "split_validation": {
+      "available": true,
+      "group_ids_match_metadata": true,
+      "interpretation": "Recovered persisted split, referenced by archived configs; no original execution-time split checksum was recorded",
+      "metadata_lesion_groups_spanning_splits": 0,
+      "row_count": 10015,
+      "split_counts": {
+        "test": 1485,
+        "train": 7028,
+        "val": 1502
+      }
+    },
+    "unique_lesion_ids": 7470
+  },
+  "orientation_transforms_applied": 0,
+  "original_mode_counts": {
+    "RGB": 10015
+  },
+  "private_artifact_sha256": {
+    "duplicate_groups.json": "172d726c3c05a57151dd776d4d500f0932095a0167c76578d9c529fd6a76b2d5",
+    "errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "images.jsonl": "355971659d636638857d5be8e23e87c60b8f65b778c07616c4d29133d27b7c72"
+  },
+  "protocol": "trustquery-ham-input-pixels-v1",
+  "runtime": {
+    "architecture": "arm64",
+    "jpeg_decoder": "6.2",
+    "libjpeg_turbo": "3.1.4.1",
+    "pillow": "12.3.0",
+    "platform": "Darwin",
+    "python": "3.12.13"
+  },
+  "started_at_utc": "2026-09-24T11:30:14.952313+00:00",
+  "training_performed": false
+}

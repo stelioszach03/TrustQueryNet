@@ -1,0 +1,15 @@
+{
+  "scope": "HAM-only post-run consistency and release review",
+  "checked_at_utc": "2026-09-24T11:32:03.589790+00:00",
+  "attempted_records_reconciled": 10015,
+  "private_receipt_hashes_verified": true,
+  "frozen_script_and_protocol_hashes_match": true,
+  "execution_started_after_freeze": true,
+  "independent_count_reconciliation": true,
+  "direct_array_equality_confirmed_pairs": 2,
+  "confirmed_pairs_same_metadata_lesion_and_split": true,
+  "synthetic_unit_tests_passed": 9,
+  "private_pair_confirmation_sha256": "b97fbfe3f335fe3ebcd711974313e6f911a82124058e595269750bacafd34e07",
+  "public_real_sample_ids_drive_urls_and_local_paths_found": false,
+  "cross_isic_measured": false
+}
