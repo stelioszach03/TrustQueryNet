@@ -1,0 +1,68 @@
+{
+  "audit_source_sha256": {
+    "docs/HAM_PIXEL_AUDIT_PROTOCOL_V1.md": "6d9bb47cc13c14982ab33b9bb09814feac8c76e5899a49b5b7383362e2ddcea7",
+    "scripts/audit_ham_pixels.py": "97ad5f0da2638c82c8816358e4e8de220205b45b4529bfaaef0b7f589137d096"
+  },
+  "base_repository_commit": "93f9366b901360033a56d1af241b6cd9abe3829c",
+  "cross_isic_measured": false,
+  "dhash_definition": "Canonical RGB to L; resize9x8 with BILINEAR; row-major left>right bits; 64-bit value. Recorded only; no radius search or candidate adjudication",
+  "encoded_definition": "SHA256 of unchanged encoded file bytes",
+  "freeze_scope": "Local pre-execution freeze; public release is after the run, not public preregistration",
+  "frozen_at_utc": "2026-09-24T11:29:46.917227+00:00",
+  "inputs": {
+    "extraction_receipt_sha256": "6b64c0dca66d779eee640009a54832cf2a706d15ac941f398f777bb368822fbb",
+    "image_count": 10015,
+    "image_inventory_sha256": "59a78ebab22504ef9d2d802a0df06a9ac6d9dbcc9cdedb2e545906d289658dd7",
+    "metadata_fields": [
+      "isic_id",
+      "attribution",
+      "copyright_license",
+      "age_approx",
+      "anatom_site_1",
+      "anatom_site_2",
+      "anatom_site_3",
+      "anatom_site_general",
+      "anatom_site_special",
+      "concomitant_biopsy",
+      "diagnosis_1",
+      "diagnosis_2",
+      "diagnosis_3",
+      "diagnosis_confirm_type",
+      "image_type",
+      "lesion_id",
+      "melanocytic",
+      "sex"
+    ],
+    "metadata_sha256": "e39478d4eb8e59991169c8f84f806222f8f6df9ce14c0ddc1e6bc0dbddcdfa6b",
+    "split_sha256": "cbd1058f68e8e32ffe538a2d96bba2b26e90c73d23072ef48a255adb685d886f",
+    "split_validation": {
+      "available": true,
+      "group_ids_match_metadata": true,
+      "interpretation": "Recovered persisted split, referenced by archived configs; no original execution-time split checksum was recorded",
+      "metadata_lesion_groups_spanning_splits": 0,
+      "row_count": 10015,
+      "split_counts": {
+        "test": 1485,
+        "train": 7028,
+        "val": 1502
+      }
+    },
+    "unique_lesion_ids": 7470
+  },
+  "pixel_definition": "Pillow full decode, EXIF transpose, RGB conversion; no resize or ICC color conversion; domain + big-endian width/height + RGB row-major bytes",
+  "protocol": "trustquery-ham-input-pixels-v1",
+  "resource_limits": {
+    "maximum_pixels_per_image": 10000000,
+    "wall_clock_seconds": 600
+  },
+  "runtime": {
+    "architecture": "arm64",
+    "jpeg_decoder": "6.2",
+    "libjpeg_turbo": "3.1.4.1",
+    "pillow": "12.3.0",
+    "platform": "Darwin",
+    "python": "3.12.13"
+  },
+  "sha256": "509a66d45f7a728daea66bf088b851c1391ad2e4a16827d85b0c1b62dcfbe92c",
+  "training_performed": false
+}
