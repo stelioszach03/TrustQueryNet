@@ -1,0 +1,134 @@
+{
+  "candidate_pairs_adjudicated": null,
+  "created_at": "2026-09-24T02:46:22.933051+00:00",
+  "decoded_pixel_duplicate_count": null,
+  "historical_audit_source_sha256": "963c5f660707a81082251a68255abe6d1731762bedacfcc1106c378320b8bf29",
+  "historical_documented_csv_paths": [
+    {
+      "exists": false,
+      "path": "/content/drive/MyDrive/TrustQueryNet/artifacts/overlap/ham10000-isic2019/exact_matches.csv"
+    },
+    {
+      "exists": false,
+      "path": "/content/drive/MyDrive/TrustQueryNet/artifacts/overlap/ham10000-isic2019/near_duplicate_candidates.csv"
+    }
+  ],
+  "historical_reported_counts_not_recomputed": {
+    "dhash_threshold": 4,
+    "exact_match_count": 0,
+    "ham10000_samples": 10015,
+    "isic2019_external_samples": 6191,
+    "near_duplicate_candidate_count": 14185
+  },
+  "historical_summary_sha256": "776752781c01055d6721c47a98e0767900abb2a507f90d8be8424d7e93c85da5",
+  "images_decoded": 0,
+  "interpretation": "Missing files are a measurement blocker, not evidence of zero overlap. The historical near-candidate count has not been reproduced or adjudicated.",
+  "inventory_source_sha256": "2a5cc6fc331294cd9004866fb9772e8f1badf182b9b98bcf936f529cb2232cb0",
+  "kind": "bounded_local_input_inventory_not_overlap_adjudication",
+  "matching_lesion_identifier_count": null,
+  "network_requests": 0,
+  "raw_data_modified": false,
+  "roots": [
+    {
+      "data_directory_entries": null,
+      "exists": true,
+      "expected_paths": [
+        {
+          "exists": false,
+          "kind": "missing",
+          "path": "data/ham10000/HAM10000_metadata.csv"
+        },
+        {
+          "exists": false,
+          "kind": "missing",
+          "path": "data/ham10000/images"
+        },
+        {
+          "exists": false,
+          "kind": "missing",
+          "path": "data/ham10000/splits.csv"
+        },
+        {
+          "exists": false,
+          "kind": "missing",
+          "path": "data/isic2019_external_test/ISIC_2019_Test_GroundTruth.csv"
+        },
+        {
+          "exists": false,
+          "kind": "missing",
+          "path": "data/isic2019_external_test/ISIC_2019_Test_Metadata.csv"
+        },
+        {
+          "exists": false,
+          "kind": "missing",
+          "path": "data/isic2019_external_test/images"
+        },
+        {
+          "exists": false,
+          "kind": "missing",
+          "path": "artifacts/overlap/ham10000-isic2019/near_duplicate_candidates.csv"
+        },
+        {
+          "exists": false,
+          "kind": "missing",
+          "path": "artifacts/overlap/ham10000-isic2019/exact_matches.csv"
+        }
+      ],
+      "logical_root": "current_checkout",
+      "recursive_named_input_matches": []
+    },
+    {
+      "data_directory_entries": [
+        "cifar-100-python",
+        "cifar-100-python.tar.gz"
+      ],
+      "exists": true,
+      "expected_paths": [
+        {
+          "exists": false,
+          "kind": "missing",
+          "path": "data/ham10000/HAM10000_metadata.csv"
+        },
+        {
+          "exists": false,
+          "kind": "missing",
+          "path": "data/ham10000/images"
+        },
+        {
+          "exists": false,
+          "kind": "missing",
+          "path": "data/ham10000/splits.csv"
+        },
+        {
+          "exists": false,
+          "kind": "missing",
+          "path": "data/isic2019_external_test/ISIC_2019_Test_GroundTruth.csv"
+        },
+        {
+          "exists": false,
+          "kind": "missing",
+          "path": "data/isic2019_external_test/ISIC_2019_Test_Metadata.csv"
+        },
+        {
+          "exists": false,
+          "kind": "missing",
+          "path": "data/isic2019_external_test/images"
+        },
+        {
+          "exists": false,
+          "kind": "missing",
+          "path": "artifacts/overlap/ham10000-isic2019/near_duplicate_candidates.csv"
+        },
+        {
+          "exists": false,
+          "kind": "missing",
+          "path": "artifacts/overlap/ham10000-isic2019/exact_matches.csv"
+        }
+      ],
+      "logical_root": "original_documented_project",
+      "recursive_named_input_matches": []
+    }
+  ],
+  "source_commit": "46f8311d74ce2e4709b9d6700591d474890d9d39",
+  "status": "blocked_missing_inputs"
+}

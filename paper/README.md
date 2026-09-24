@@ -56,3 +56,10 @@ python scripts/export_significance_table.py \
   --random-repair-external-run q1-ham10000-convnext-random-repair-final-e12-multiseed-external-isic2019-test \
   --output-dir artifacts/paper_tables/significance
 ```
+
+The historical zero-overlap count measures encoded-file SHA256 equality only.
+It does not establish zero decoded-pixel duplicates or lesion overlap. The dHash
+screen is non-exhaustive (shared 16-bit prefix and distances 1-4 only, excluding
+zero). The [recovered metadata audit](../docs/OVERLAP_METADATA_AUDIT_2026-09-24.md)
+reconciles the actual CSVs and explains the SCC-to-akiec merge, but external
+metadata lacks lesion IDs. No new image-overlap-clearance claim is made.

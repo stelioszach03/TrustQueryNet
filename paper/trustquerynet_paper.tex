@@ -14,6 +14,8 @@
 
 \hypersetup{hidelinks}
 \setlist[itemize]{leftmargin=1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
 
 \title{Internal Gains Do Not Guarantee External Trustworthiness in Dermatoscopic Classification Under Simulated Label Corruption}
 \author{Stelios Zacharioudakis}
@@ -24,7 +26,7 @@
 
 \begin{abstract}
 \noindent\textbf{Evidence status.} This is an unpublished analysis of recorded results. A subsequent MC-dropout sample-alignment and module-state fix has not been applied in a rerun of these historical tables. The numbers below are preserved observations, not validation of the corrected implementation.\par\medskip
-We present TrustQueryNet, an exploratory dermatoscopic classification study with an external-dataset evaluation under simulated class-dependent label corruption, budgeted trusted-label repair under simulated oracle supervision, post-hoc calibration, and selective prediction. The pipeline combines lesion-level HAM10000 splits, persistent noise manifests, explicit best-checkpoint evaluation, multi-seed aggregation, and external testing on the official ISIC 2019 test set. In the recorded ConvNeXt-Tiny runs, repair reached $0.8350 \pm 0.0059$ internal calibrated accuracy and $0.7152 \pm 0.0216$ internal macro-F1 across five seeds. However, strong baselines remained close: no repair reached $0.7145 \pm 0.0130$ internal macro-F1, random repair reached $0.7105 \pm 0.0239$, and a clean-label upper bound reached $0.7330 \pm 0.0288$. On external ISIC 2019, all methods degraded sharply. Repair reached $0.5692 \pm 0.0145$ calibrated accuracy and $0.4427 \pm 0.0117$ macro-F1, versus $0.5630 \pm 0.0078$ and $0.4288 \pm 0.0123$ for no repair, and $0.5591 \pm 0.0203$ and $0.4311 \pm 0.0328$ for random repair. Internal temperature scaling did not remove external calibration fragility, and generalized cross-entropy collapsed under the chosen corruption regime. An overlap audit found zero exact duplicate images but 14{,}185 unadjudicated near-duplicate candidate pairs; external leakage has not been excluded. Five-seed paired intervals do not establish a repair advantage over no repair or random repair. Overall, the study shows that modest internal gains from trusted-label repair do not guarantee external trustworthiness and must be judged against strong baselines, including random repair.
+We present TrustQueryNet, an exploratory dermatoscopic classification study with an external-dataset evaluation under simulated class-dependent label corruption, budgeted trusted-label repair under simulated oracle supervision, post-hoc calibration, and selective prediction. The pipeline combines lesion-level HAM10000 splits, persistent noise manifests, explicit best-checkpoint evaluation, multi-seed aggregation, and external testing on the official ISIC 2019 test set. In the recorded ConvNeXt-Tiny runs, repair reached $0.8350 \pm 0.0059$ internal calibrated accuracy and $0.7152 \pm 0.0216$ internal macro-F1 across five seeds. However, strong baselines remained close: no repair reached $0.7145 \pm 0.0130$ internal macro-F1, random repair reached $0.7105 \pm 0.0239$, and a clean-label upper bound reached $0.7330 \pm 0.0288$. On external ISIC 2019, all methods degraded sharply. Repair reached $0.5692 \pm 0.0145$ calibrated accuracy and $0.4427 \pm 0.0117$ macro-F1, versus $0.5630 \pm 0.0078$ and $0.4288 \pm 0.0123$ for no repair, and $0.5591 \pm 0.0203$ and $0.4311 \pm 0.0328$ for random repair. Internal temperature scaling did not remove external calibration fragility, and generalized cross-entropy collapsed under the chosen corruption regime. An encoded-file SHA256 audit reported zero byte-identical files and 14{,}185 unadjudicated candidates from a non-exhaustive dHash screen; decoded-pixel or lesion overlap and external leakage remain unresolved. Five-seed paired intervals do not establish a repair advantage over no repair or random repair. Overall, the study shows that modest internal gains from trusted-label repair do not guarantee external trustworthiness and must be judged against strong baselines, including random repair.
 \end{abstract}
 
 \section{Introduction}
@@ -103,7 +105,7 @@ The recorded internal evidence suite includes:
   \item \textbf{GCE no repair}: robust-loss baseline under the same noisy setup \citep{zhang2018gce}.
 \end{itemize}
 
-The main external evidence suite evaluates the three most relevant operational variants: repair, no repair, and random repair. An image-overlap audit between HAM10000 and ISIC 2019 reports exact-hash matches and perceptual-hash near-duplicate candidates.
+The main external evidence suite evaluates the three most relevant operational variants: repair, no repair, and random repair. The historical overlap script compares encoded-file SHA256 hashes and a non-exhaustive dHash screen. It does not compare decoded pixels or adjudicate lesion identity.
 
 The main repair, no-repair, random-repair, and external-validation comparisons use seeds \texttt{42, 52, 62, 72, 82}. The clean upper bound and GCE anchor use seeds \texttt{42, 52, 62}. All paper-facing evaluations use explicit checkpoint selection by validation macro-F1.
 
@@ -225,7 +227,9 @@ The external seed-paired comparisons remain modest. On calibrated macro-F1, repa
 
 \subsection{Overlap audit}
 
-The overlap audit found 10{,}015 HAM10000 samples, 6{,}191 mapped ISIC 2019 external samples, zero exact duplicate images, and 14{,}185 perceptual-hash candidate pairs at dHash $\leq 4$. A zero exact-match count does not exclude near-duplicate or patient-level leakage. The perceptual-hash list is a coarse candidate screen requiring adjudication; it is neither confirmed overlap nor a clearance of external-set independence.
+The historical audit reported 10{,}015 HAM10000 samples, 6{,}191 mapped external samples, zero byte-identical encoded files by SHA256, and 14{,}185 unadjudicated dHash candidates. The screen requires a shared 16-bit prefix and $0 < d \leq 4$, excluding equal dHashes and different-prefix low-distance pairs; it is non-exhaustive. A subsequent frozen CSV audit reconciled 14{,}185 unique pairs across 1{,}143 HAM and 919 external images, with no ID, mapped-label or recorded-split inconsistencies. External metadata contains no lesion IDs; its candidate group IDs are image-ID fallbacks. The external slice includes 165 SCC images merged into \texttt{akiec}, alongside 374 AK images. No decoded-pixel or compatible cross-dataset lesion comparison was performed, and historical model performance was not recomputed. External-set independence remains unresolved.
+
+For future audits, the implementation now defaults to exact Hamming-radius retrieval using a disjoint-block index and full-distance verification, including equal hashes and cross-prefix neighbors. Synthetic bit-vector tests match brute force; no new complete real-image audit is reported. Explicit \texttt{legacy\_prefix} mode retains historical candidate selection without replacing the old results.
 
 \section{Discussion}
 
@@ -243,7 +247,7 @@ This report is an exploratory external-dataset comparison with unresolved overla
   \item External-dataset evaluation is limited to one benchmark and one fixed taxonomy-mapping choice; independence is unresolved because near-duplicate candidates remain unadjudicated.
   \item The later MC-dropout fix aligns sample IDs across shuffled passes and restores module modes after failure. Historical runs have not been repeated with that fix, so these tables must not be described as results from the corrected code.
   \item Seed-paired statistical reporting is available for the prespecified main comparisons, but its resolution is limited by five-seed main runs and a three-seed GCE anchor.
-  \item Perceptual-hash overlap candidates were not exhaustively adjudicated manually, so only the zero exact-duplicate result is definitive.
+  \item The historical zero count concerns encoded-file byte equality only; decoded-pixel equality and lesion overlap were not measured. The incomplete dHash candidate screen remains unadjudicated.
   \item No clinician reader study, workflow study, or deployment evaluation is included.
   \item The work is comparative and evaluative; it does not introduce a new learning algorithm.
 \end{itemize}

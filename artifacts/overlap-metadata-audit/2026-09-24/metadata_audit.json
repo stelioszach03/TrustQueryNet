@@ -1,0 +1,368 @@
+{
+  "audit_source_sha256": "ce92d5960bd32c693490b282bf79dd648e8915ce7c280340d3706a5b3901e9db",
+  "candidate_label_discordant_pairs": 9108,
+  "candidate_label_pair_counts": [
+    {
+      "external_mapped_label": "akiec",
+      "ham_label": "akiec",
+      "pairs": 6
+    },
+    {
+      "external_mapped_label": "bcc",
+      "ham_label": "akiec",
+      "pairs": 15
+    },
+    {
+      "external_mapped_label": "bkl",
+      "ham_label": "akiec",
+      "pairs": 7
+    },
+    {
+      "external_mapped_label": "df",
+      "ham_label": "akiec",
+      "pairs": 3
+    },
+    {
+      "external_mapped_label": "mel",
+      "ham_label": "akiec",
+      "pairs": 4
+    },
+    {
+      "external_mapped_label": "nv",
+      "ham_label": "akiec",
+      "pairs": 31
+    },
+    {
+      "external_mapped_label": "akiec",
+      "ham_label": "bcc",
+      "pairs": 56
+    },
+    {
+      "external_mapped_label": "bcc",
+      "ham_label": "bcc",
+      "pairs": 115
+    },
+    {
+      "external_mapped_label": "bkl",
+      "ham_label": "bcc",
+      "pairs": 88
+    },
+    {
+      "external_mapped_label": "df",
+      "ham_label": "bcc",
+      "pairs": 20
+    },
+    {
+      "external_mapped_label": "mel",
+      "ham_label": "bcc",
+      "pairs": 97
+    },
+    {
+      "external_mapped_label": "nv",
+      "ham_label": "bcc",
+      "pairs": 368
+    },
+    {
+      "external_mapped_label": "vasc",
+      "ham_label": "bcc",
+      "pairs": 8
+    },
+    {
+      "external_mapped_label": "akiec",
+      "ham_label": "bkl",
+      "pairs": 66
+    },
+    {
+      "external_mapped_label": "bcc",
+      "ham_label": "bkl",
+      "pairs": 216
+    },
+    {
+      "external_mapped_label": "bkl",
+      "ham_label": "bkl",
+      "pairs": 148
+    },
+    {
+      "external_mapped_label": "df",
+      "ham_label": "bkl",
+      "pairs": 38
+    },
+    {
+      "external_mapped_label": "mel",
+      "ham_label": "bkl",
+      "pairs": 140
+    },
+    {
+      "external_mapped_label": "nv",
+      "ham_label": "bkl",
+      "pairs": 532
+    },
+    {
+      "external_mapped_label": "vasc",
+      "ham_label": "bkl",
+      "pairs": 7
+    },
+    {
+      "external_mapped_label": "akiec",
+      "ham_label": "df",
+      "pairs": 48
+    },
+    {
+      "external_mapped_label": "bcc",
+      "ham_label": "df",
+      "pairs": 103
+    },
+    {
+      "external_mapped_label": "bkl",
+      "ham_label": "df",
+      "pairs": 62
+    },
+    {
+      "external_mapped_label": "df",
+      "ham_label": "df",
+      "pairs": 21
+    },
+    {
+      "external_mapped_label": "mel",
+      "ham_label": "df",
+      "pairs": 61
+    },
+    {
+      "external_mapped_label": "nv",
+      "ham_label": "df",
+      "pairs": 246
+    },
+    {
+      "external_mapped_label": "vasc",
+      "ham_label": "df",
+      "pairs": 1
+    },
+    {
+      "external_mapped_label": "akiec",
+      "ham_label": "mel",
+      "pairs": 126
+    },
+    {
+      "external_mapped_label": "bcc",
+      "ham_label": "mel",
+      "pairs": 325
+    },
+    {
+      "external_mapped_label": "bkl",
+      "ham_label": "mel",
+      "pairs": 238
+    },
+    {
+      "external_mapped_label": "df",
+      "ham_label": "mel",
+      "pairs": 59
+    },
+    {
+      "external_mapped_label": "mel",
+      "ham_label": "mel",
+      "pairs": 230
+    },
+    {
+      "external_mapped_label": "nv",
+      "ham_label": "mel",
+      "pairs": 913
+    },
+    {
+      "external_mapped_label": "vasc",
+      "ham_label": "mel",
+      "pairs": 19
+    },
+    {
+      "external_mapped_label": "akiec",
+      "ham_label": "nv",
+      "pairs": 636
+    },
+    {
+      "external_mapped_label": "bcc",
+      "ham_label": "nv",
+      "pairs": 1586
+    },
+    {
+      "external_mapped_label": "bkl",
+      "ham_label": "nv",
+      "pairs": 1123
+    },
+    {
+      "external_mapped_label": "df",
+      "ham_label": "nv",
+      "pairs": 310
+    },
+    {
+      "external_mapped_label": "mel",
+      "ham_label": "nv",
+      "pairs": 1135
+    },
+    {
+      "external_mapped_label": "nv",
+      "ham_label": "nv",
+      "pairs": 4553
+    },
+    {
+      "external_mapped_label": "vasc",
+      "ham_label": "nv",
+      "pairs": 82
+    },
+    {
+      "external_mapped_label": "akiec",
+      "ham_label": "vasc",
+      "pairs": 29
+    },
+    {
+      "external_mapped_label": "bcc",
+      "ham_label": "vasc",
+      "pairs": 60
+    },
+    {
+      "external_mapped_label": "bkl",
+      "ham_label": "vasc",
+      "pairs": 33
+    },
+    {
+      "external_mapped_label": "df",
+      "ham_label": "vasc",
+      "pairs": 10
+    },
+    {
+      "external_mapped_label": "mel",
+      "ham_label": "vasc",
+      "pairs": 38
+    },
+    {
+      "external_mapped_label": "nv",
+      "ham_label": "vasc",
+      "pairs": 169
+    },
+    {
+      "external_mapped_label": "vasc",
+      "ham_label": "vasc",
+      "pairs": 4
+    }
+  ],
+  "candidate_rows": 14185,
+  "candidate_unique_external_images": 919,
+  "candidate_unique_ham_images": 1143,
+  "candidate_unique_pairs": 14185,
+  "cross_dataset_lesion_comparison": null,
+  "decoded_pixel_equality_comparison": null,
+  "executed_at": "2026-09-24T03:06:34.314435+00:00",
+  "external_candidate_group_ids_are_image_id_fallbacks": true,
+  "external_explicit_lesion_id_column_present": false,
+  "external_groundtruth_rows": 8238,
+  "external_mapped_class_counts": {
+    "akiec": 539,
+    "bcc": 975,
+    "bkl": 660,
+    "df": 91,
+    "mel": 1327,
+    "nv": 2495,
+    "vasc": 104
+  },
+  "external_mapped_count": 6191,
+  "external_metadata_rows": 8238,
+  "external_native_class_counts": {
+    "AK": 374,
+    "BCC": 975,
+    "BKL": 660,
+    "DF": 91,
+    "MEL": 1327,
+    "NV": 2495,
+    "SCC": 165,
+    "UNK": 2047,
+    "VASC": 104
+  },
+  "external_strict_common_seven_without_scc": 6026,
+  "frozen_plan_sha256": "b5bb075e5808e01de2a87330b2247dc341caa9977c447a4f100aa2f0caf9c9ad",
+  "ham_explicit_lesion_ids": 7470,
+  "ham_rows": 10015,
+  "ham_unique_image_ids": 10015,
+  "historical_byte_hash_zero_recomputed": false,
+  "historical_counts_reconcile": true,
+  "images_decoded": 0,
+  "inputs": [
+    {
+      "bytes": 2509041,
+      "file": "HAM10000_metadata.csv",
+      "sha256": "e39478d4eb8e59991169c8f84f806222f8f6df9ce14c0ddc1e6bc0dbddcdfa6b"
+    },
+    {
+      "bytes": 293638,
+      "file": "ISIC_2019_Test_Metadata.csv",
+      "sha256": "1424022e92b6db4baae0b6e89bb7d4e71689a7ddaabc37c4922c92766dd69670"
+    },
+    {
+      "bytes": 464810,
+      "file": "ISIC_2019_Test_GroundTruth.csv",
+      "sha256": "2efa18419283a388080c97a02d2341de4fcb7fd696cf8d966f1534eed90155fe"
+    },
+    {
+      "bytes": 1227425,
+      "file": "near_duplicate_candidates.csv",
+      "sha256": "1284f5855d7a7645c349484a81fbb80036075af09063d4ec28574a4951fec65c"
+    },
+    {
+      "bytes": 419,
+      "file": "overlap_report.json",
+      "sha256": "776752781c01055d6721c47a98e0767900abb2a507f90d8be8424d7e93c85da5"
+    }
+  ],
+  "interpretation": "The recovered candidate/metadata records are internally consistent if checks pass. Distances are recorded values, not recomputed from pixels. All candidate pairs remain unadjudicated; label concordance or discordance does not establish duplication or its absence. Missing external lesion IDs prevent a compatible explicit-lesion comparison. No leakage-free or patient-independence claim.",
+  "mapping_note": "Existing author-defined mapping merges SCC into akiec with AK; 8238 - 2047 UNK = 6191, including 165 SCC. Native seven-class-only slice would be 6026. Historical scores are not recomputed or reinterpreted as that different slice.",
+  "network_requests": 0,
+  "protocol": "trustquery-recovered-metadata-consistency-v1",
+  "raw_inputs_modified": false,
+  "recorded_distance_histogram": {
+    "1": 461,
+    "2": 1725,
+    "3": 4159,
+    "4": 7840
+  },
+  "recorded_ham_split_coverage": {
+    "test": {
+      "candidate_pairs": 1953,
+      "unique_external_images": 444,
+      "unique_ham_images": 161,
+      "unique_ham_lesions": 149
+    },
+    "train": {
+      "candidate_pairs": 10073,
+      "unique_external_images": 831,
+      "unique_ham_images": 805,
+      "unique_ham_lesions": 718
+    },
+    "val": {
+      "candidate_pairs": 2159,
+      "unique_external_images": 494,
+      "unique_ham_images": 177,
+      "unique_ham_lesions": 161
+    }
+  },
+  "split_scope": "Recorded splits in recovered candidate CSV only; no full original split manifest or seed provenance was recovered/validated by this audit.",
+  "status": "metadata_consistency_checks_passed",
+  "violations": {
+    "candidate_ham_image_conflicting_splits": 0,
+    "candidate_ham_lesion_conflicting_splits": 0,
+    "distance_outside_recorded_1_to_4": 0,
+    "duplicate_candidate_pairs": 0,
+    "duplicate_external_image_ids": 0,
+    "duplicate_external_metadata_ids": 0,
+    "duplicate_ham_image_ids": 0,
+    "external_candidates_outside_mapped_slice": 0,
+    "external_groundtruth_without_metadata": 0,
+    "external_group_not_image_id": 0,
+    "external_label_mismatch": 0,
+    "external_metadata_without_groundtruth": 0,
+    "ham_group_mismatch": 0,
+    "ham_label_mismatch": 0,
+    "invalid_external_onehot_rows": 0,
+    "unexpected_ham_split": 0,
+    "unexpected_match_type": 0,
+    "unknown_external_ids": 0,
+    "unknown_ham_ids": 0,
+    "unmapped_ham_labels": 0
+  }
+}

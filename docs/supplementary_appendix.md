@@ -188,16 +188,29 @@ These figures are qualitative illustrations of calibration and risk-coverage beh
 
 ## F. Overlap Audit
 
+The historical dHash implementation compares only hashes with the same first 16 bits and
+retains distances 1 through 4. It excludes distance-zero and different-prefix
+low-distance candidates, so this is not an exhaustive radius-4 search. The
+[initial local inventory](OVERLAP_INPUT_AUDIT_2026-09-24.md) preceded authenticated
+metadata recovery. The [recovered CSV audit](OVERLAP_METADATA_AUDIT_2026-09-24.md)
+reconciles all 14,185 pairs, labels and recorded splits; external metadata has no
+lesion IDs. Decoded-pixel and compatible lesion-identifier equality remain unmeasured.
+
+Future audits now default to the [complete-radius search](OVERLAP_SEARCH_V2.md),
+including distance zero and different-prefix neighbors, with brute-force-checked
+synthetic algorithm tests. No new complete image screening result is reported.
+The original selection remains available only via explicit `legacy_prefix` mode.
+
 Overlap audit output:
 
 - HAM10000 samples: `10015`
 - mapped ISIC 2019 external samples: `6191`
-- exact duplicate images: `0`
-- perceptual-hash candidate pairs at `dHash <= 4`: `14185`
+- byte-identical encoded files: `0`
+- candidate pairs from the non-exhaustive shared-prefix screen (`0 < dHash <= 4`): `14185`
 
 Interpretation:
 
-- `0` exact matches is the primary integrity result
+- `0` records only byte-identical encoded files, not decoded-pixel or lesion identity
 - the perceptual-hash candidate list is a coarse screen for manual or secondary review
 - the candidate count must **not** be presented as confirmed overlap or confirmed leakage
 
@@ -298,7 +311,8 @@ python scripts/audit_ham10000_isic2019_overlap.py \
   --isic-ground-truth-csv data/isic2019_external_test/ISIC_2019_Test_GroundTruth.csv \
   --isic-metadata-csv data/isic2019_external_test/ISIC_2019_Test_Metadata.csv \
   --isic-image-dir data/isic2019_external_test/images \
-  --output-dir artifacts/overlap/ham10000-isic2019
+  --search-mode legacy_prefix \
+  --output-dir artifacts/overlap/ham10000-isic2019-legacy-reproduction
 ```
 
 ## H. Scope and Ethics

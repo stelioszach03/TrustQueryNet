@@ -28,17 +28,21 @@ All tables below report calibrated test metrics from the corrected `e12` evidenc
 
 ## Overlap Audit Summary
 
+These are preserved historical `legacy_prefix` counts. The subsequently corrected
+[complete-radius search](OVERLAP_SEARCH_V2.md) is algorithm-tested but has not
+produced a new real-image result in this table.
+
 | Audit item | Value |
 | --- | ---: |
 | HAM10000 samples | `10015` |
 | ISIC 2019 mapped external samples | `6191` |
-| Exact duplicate images | `0` |
-| dHash near-duplicate candidate pairs (`<= 4`) | `14185` |
+| Byte-identical encoded files (SHA256) | `0` |
+| dHash candidates (non-exhaustive prefix screen) | `14185` |
 
 Interpretation:
 
-- The `0` exact duplicate count is the key data-integrity result.
-- The dHash candidate list is a coarse screen and should not be treated as confirmed overlap without manual adjudication.
+- The historical `0` count refers only to encoded-file SHA256 equality; decoded-pixel and lesion overlap remain unmeasured.
+- The dHash screen is non-exhaustive: it requires a shared 16-bit prefix and keeps only distances 1 through 4, excluding distance-zero and different-prefix candidates. It neither confirms overlap nor clears leakage.
 
 ## Paired Significance Snapshot
 

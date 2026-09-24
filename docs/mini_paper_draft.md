@@ -2,7 +2,7 @@
 
 ## Abstract
 
-We present TrustQueryNet, an externally validated dermatoscopic classification study under simulated class-dependent label corruption, budgeted trusted-label repair under simulated oracle supervision, post-hoc calibration, and selective prediction. The pipeline combines lesion-level HAM10000 splits, persistent noise manifests, explicit best-checkpoint evaluation, multi-seed aggregation, and external testing on the official ISIC 2019 test set. With the corrected ConvNeXt-Tiny recipe, repair reached `0.8350 ± 0.0059` internal calibrated accuracy and `0.7152 ± 0.0216` internal macro-F1 across five seeds. However, strong baselines remained close: no repair reached `0.7145 ± 0.0130` internal macro-F1, random repair reached `0.7105 ± 0.0239`, and a clean-label upper bound reached `0.7330 ± 0.0288`. On external ISIC 2019, all methods degraded sharply. Repair reached `0.5692 ± 0.0145` calibrated accuracy and `0.4427 ± 0.0117` macro-F1, versus `0.5630 ± 0.0078` and `0.4288 ± 0.0123` for no repair, and `0.5591 ± 0.0203` and `0.4311 ± 0.0328` for random repair. Internal temperature scaling did not remove external calibration fragility, and generalized cross-entropy collapsed under the chosen corruption regime. An overlap audit found zero exact duplicate images between HAM10000 and the mapped ISIC 2019 external slice. Overall, the study shows that modest internal gains from trusted-label repair do not guarantee external trustworthiness and must be judged against strong baselines, including random repair.
+We present TrustQueryNet, an externally validated dermatoscopic classification study under simulated class-dependent label corruption, budgeted trusted-label repair under simulated oracle supervision, post-hoc calibration, and selective prediction. The pipeline combines lesion-level HAM10000 splits, persistent noise manifests, explicit best-checkpoint evaluation, multi-seed aggregation, and external testing on the official ISIC 2019 test set. With the corrected ConvNeXt-Tiny recipe, repair reached `0.8350 ± 0.0059` internal calibrated accuracy and `0.7152 ± 0.0216` internal macro-F1 across five seeds. However, strong baselines remained close: no repair reached `0.7145 ± 0.0130` internal macro-F1, random repair reached `0.7105 ± 0.0239`, and a clean-label upper bound reached `0.7330 ± 0.0288`. On external ISIC 2019, all methods degraded sharply. Repair reached `0.5692 ± 0.0145` calibrated accuracy and `0.4427 ± 0.0117` macro-F1, versus `0.5630 ± 0.0078` and `0.4288 ± 0.0123` for no repair, and `0.5591 ± 0.0203` and `0.4311 ± 0.0328` for random repair. Internal temperature scaling did not remove external calibration fragility, and generalized cross-entropy collapsed under the chosen corruption regime. An encoded-file SHA256 audit reported zero byte-identical files and 14,185 unadjudicated candidates from a non-exhaustive dHash screen; decoded-pixel or lesion overlap and external leakage remain unresolved. Overall, the study shows that modest internal gains from trusted-label repair do not guarantee external trustworthiness and must be judged against strong baselines, including random repair.
 
 ## 1. Introduction
 
@@ -68,7 +68,7 @@ The main external evidence suite evaluates the three most relevant operational v
 - `No repair external`
 - `Random repair external`
 
-An image-overlap audit between HAM10000 and ISIC 2019 reports exact-hash matches and perceptual-hash near-duplicate candidates.
+The historical overlap script compares encoded-file SHA256 hashes and a non-exhaustive dHash screen. It does not compare decoded pixels or adjudicate lesion identity.
 
 ## 4. Results
 
@@ -112,12 +112,18 @@ The overlap audit found:
 
 - `10015` HAM10000 samples
 - `6191` external ISIC 2019 samples after label filtering/mapping
-- `0` exact duplicate images
-- `14185` perceptual-hash candidate pairs at `dHash <= 4`
+- `0` byte-identical encoded files
+- `14185` candidate pairs from the non-exhaustive shared-prefix screen (`0 < dHash <= 4`)
 
-The zero exact matches are the key integrity result. The perceptual-hash list is a coarse candidate screen for manual or secondary review and should not be interpreted as confirmed leakage.
+The zero count concerns byte-identical encoded files only. The dHash screen requires a shared first 16 bits and retains only distances 1 through 4, excluding distance-zero and different-prefix candidates. The list is non-exhaustive, unadjudicated and cannot establish that decoded-pixel or lesion overlap is absent. A later [recovered CSV audit](OVERLAP_METADATA_AUDIT_2026-09-24.md) reconciled 14,185 unique pairs across 1,143 HAM and 919 external images, with no ID, mapped-label or recorded-split inconsistencies. External metadata has no lesion IDs; every external candidate group ID is an image-ID fallback. The 6,191-image external slice includes 165 SCC images merged into `akiec`, alongside 374 AK images. No image equality, lesion independence or new model performance was measured by that audit.
 
 ## 5. Discussion
+
+For future overlap audits, the implementation now defaults to a complete
+Hamming-radius search, including distance-zero and cross-prefix candidates. It
+was checked against brute force on synthetic bit vectors; no new complete
+real-image audit is reported. Explicit `legacy_prefix` mode preserves the
+historical candidate-selection behavior and the old counts remain unchanged.
 
 The final evidence supports a restrained but useful conclusion. Budgeted trusted-label repair is not a universally dominant intervention in this setting. It yields only a modest advantage over no-repair and random-repair baselines in point performance, while other trust metrics remain mixed. This is exactly why the stronger baseline suite matters: without random repair and no repair, it would have been easy to overstate the value of repair.
 
@@ -131,7 +137,7 @@ The paper is therefore strongest when framed as an externally validated experime
 - The repair protocol is simulated oracle supervision, not prospective expert annotation.
 - External validation is limited to one external dataset.
 - Paired significance reporting is available only for the prespecified main comparisons and is resolution-limited by the number of seeds.
-- Perceptual-hash overlap candidates were not exhaustively adjudicated manually, so only the zero exact-duplicate result is definitive.
+- The historical zero count concerns encoded-file byte equality only; decoded-pixel equality and lesion overlap were not measured. The incomplete dHash candidate screen remains unadjudicated.
 - No clinician reader study or deployment evaluation is included.
 - The work does not introduce a new learning algorithm.
 
