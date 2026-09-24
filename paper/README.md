@@ -1,6 +1,12 @@
 # TrustQueryNet Paper Sources
 
-This directory contains the paper-facing LaTeX sources for the corrected TrustQueryNet study.
+This directory contains an unpublished exploratory report of historical
+TrustQueryNet runs. It is not a peer-reviewed paper or a claim of clinical
+validation. Recorded numerical tables are preserved; five-seed paired intervals
+do not establish a repair advantage. The 14,185 near-duplicate candidate pairs
+remain unadjudicated, and the historical study has not been rerun after the
+MC-dropout sample-alignment/module-state fix. These limitations appear in both
+the full manuscript and standalone abstract.
 
 ## Files
 
