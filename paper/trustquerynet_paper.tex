@@ -17,13 +17,14 @@
 
 \title{Internal Gains Do Not Guarantee External Trustworthiness in Dermatoscopic Classification Under Simulated Label Corruption}
 \author{Stelios Zacharioudakis}
-\date{March 22, 2026}
+\date{Unpublished report; evidence reviewed September 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We present TrustQueryNet, an externally validated dermatoscopic classification study under simulated class-dependent label corruption, budgeted trusted-label repair under simulated oracle supervision, post-hoc calibration, and selective prediction. The pipeline combines lesion-level HAM10000 splits, persistent noise manifests, explicit best-checkpoint evaluation, multi-seed aggregation, and external testing on the official ISIC 2019 test set. With the corrected ConvNeXt-Tiny recipe, repair reached $0.8350 \pm 0.0059$ internal calibrated accuracy and $0.7152 \pm 0.0216$ internal macro-F1 across five seeds. However, strong baselines remained close: no repair reached $0.7145 \pm 0.0130$ internal macro-F1, random repair reached $0.7105 \pm 0.0239$, and a clean-label upper bound reached $0.7330 \pm 0.0288$. On external ISIC 2019, all methods degraded sharply. Repair reached $0.5692 \pm 0.0145$ calibrated accuracy and $0.4427 \pm 0.0117$ macro-F1, versus $0.5630 \pm 0.0078$ and $0.4288 \pm 0.0123$ for no repair, and $0.5591 \pm 0.0203$ and $0.4311 \pm 0.0328$ for random repair. Internal temperature scaling did not remove external calibration fragility, and generalized cross-entropy collapsed under the chosen corruption regime. An overlap audit found zero exact duplicate images between HAM10000 and the mapped ISIC 2019 external slice. Overall, the study shows that modest internal gains from trusted-label repair do not guarantee external trustworthiness and must be judged against strong baselines, including random repair.
+\noindent\textbf{Evidence status.} This is an unpublished analysis of recorded results. A subsequent MC-dropout sample-alignment and module-state fix has not been applied in a rerun of these historical tables. The numbers below are preserved observations, not validation of the corrected implementation.\par\medskip
+We present TrustQueryNet, an exploratory dermatoscopic classification study with an external-dataset evaluation under simulated class-dependent label corruption, budgeted trusted-label repair under simulated oracle supervision, post-hoc calibration, and selective prediction. The pipeline combines lesion-level HAM10000 splits, persistent noise manifests, explicit best-checkpoint evaluation, multi-seed aggregation, and external testing on the official ISIC 2019 test set. In the recorded ConvNeXt-Tiny runs, repair reached $0.8350 \pm 0.0059$ internal calibrated accuracy and $0.7152 \pm 0.0216$ internal macro-F1 across five seeds. However, strong baselines remained close: no repair reached $0.7145 \pm 0.0130$ internal macro-F1, random repair reached $0.7105 \pm 0.0239$, and a clean-label upper bound reached $0.7330 \pm 0.0288$. On external ISIC 2019, all methods degraded sharply. Repair reached $0.5692 \pm 0.0145$ calibrated accuracy and $0.4427 \pm 0.0117$ macro-F1, versus $0.5630 \pm 0.0078$ and $0.4288 \pm 0.0123$ for no repair, and $0.5591 \pm 0.0203$ and $0.4311 \pm 0.0328$ for random repair. Internal temperature scaling did not remove external calibration fragility, and generalized cross-entropy collapsed under the chosen corruption regime. An overlap audit found zero exact duplicate images but 14{,}185 unadjudicated near-duplicate candidate pairs; external leakage has not been excluded. Five-seed paired intervals do not establish a repair advantage over no repair or random repair. Overall, the study shows that modest internal gains from trusted-label repair do not guarantee external trustworthiness and must be judged against strong baselines, including random repair.
 \end{abstract}
 
 \section{Introduction}
@@ -39,9 +40,9 @@ TrustQueryNet was developed to evaluate these issues directly rather than treati
   \item calibration and selective prediction analysis under both internal and external evaluation.
 \end{itemize}
 
-This paper is not positioned as a new method paper. Its value is as a rigorous, externally validated trustworthy-ML study asking a practical question: when labels are noisy and trusted correction is budget-limited, do modest internal gains from repair survive stronger baselines and external shift?
+This report asks a practical question using recorded experiments: when labels are noisy and trusted correction is budget-limited, do small internal point differences persist against matched controls and on an external dataset? The unresolved overlap and historical-code issues limit the conclusions.
 
-We make three deliberately narrow contributions. First, we provide a corrected evidence slice for noisy dermatoscopic classification with lesion-level grouping, persistent corruption manifests, and explicit best-checkpoint evaluation. Second, we compare budgeted trusted-label repair against both no-repair and matched-budget random-repair baselines under a locked ConvNeXt-Tiny recipe rather than against a weak baseline alone. Third, we evaluate calibration and selective behavior both internally and externally, showing that internal confidence diagnostics do not transfer cleanly by default.
+The recorded study includes lesion-level grouping, persistent corruption manifests, and explicit best-checkpoint evaluation. It compares budgeted trusted-label repair with no-repair and matched-budget random-repair baselines under a fixed ConvNeXt-Tiny recipe. Calibration and selective-prediction metrics are reported for internal and external datasets; these recorded observations do not validate the subsequently corrected implementation.
 
 \section{Related Work}
 
@@ -77,7 +78,7 @@ Observed training labels are corrupted by a fixed class-dependent transition mat
 
 \subsection{Models and evaluation}
 
-The final corrected study uses ConvNeXt-Tiny \citep{liu2022convnet} with:
+The recorded study uses ConvNeXt-Tiny \citep{liu2022convnet} with:
 
 \begin{itemize}
   \item 12 epochs;
@@ -92,7 +93,7 @@ We report calibrated accuracy, macro-F1, macro-AUROC, expected calibration error
 
 \section{Experimental Protocol}
 
-The corrected internal evidence suite includes:
+The recorded internal evidence suite includes:
 
 \begin{itemize}
   \item \textbf{Repair}: budgeted entropy-based trusted-label repair;
@@ -224,22 +225,23 @@ The external seed-paired comparisons remain modest. On calibrated macro-F1, repa
 
 \subsection{Overlap audit}
 
-The overlap audit found 10{,}015 HAM10000 samples, 6{,}191 mapped ISIC 2019 external samples, zero exact duplicate images, and 14{,}185 perceptual-hash candidate pairs at dHash $\leq 4$. The zero exact matches are the key integrity result. The perceptual-hash list is a deliberately coarse candidate screen for manual or secondary review and should not be interpreted as confirmed overlap or confirmed leakage.
+The overlap audit found 10{,}015 HAM10000 samples, 6{,}191 mapped ISIC 2019 external samples, zero exact duplicate images, and 14{,}185 perceptual-hash candidate pairs at dHash $\leq 4$. A zero exact-match count does not exclude near-duplicate or patient-level leakage. The perceptual-hash list is a coarse candidate screen requiring adjudication; it is neither confirmed overlap nor a clearance of external-set independence.
 
 \section{Discussion}
 
-The final evidence supports a restrained but useful conclusion. Budgeted trusted-label repair is not a universally dominant intervention in this setting. It yields only a modest advantage over no-repair and random-repair baselines in point performance, while other trust metrics remain mixed. This is exactly why the stronger baseline suite matters: without random repair and no repair, it would have been easy to overstate the value of repair.
+The recorded evidence does not establish a repair advantage. Small positive point differences coexist with paired intervals spanning zero, while other trust metrics remain mixed. This is exactly why the stronger baseline suite matters: without random repair and no repair, it would have been easy to overstate the value of repair.
 
 The external findings are the most important part of the paper. Internal HAM10000 performance is strong for all competitive variants, but all of them degrade substantially on ISIC 2019. That drop is not a side note; it is the central trustworthy-ML result. Similarly, post-hoc calibration learned in-distribution does not remove external confidence fragility, echoing broader warnings about uncertainty evaluation under distribution shift \citep{combalia2022isic2019,ovadia2019uncertainty}.
 
-The paper is therefore strongest when framed as an externally validated experimental study rather than a method paper. Its contribution is evidence: which interventions remain competitive, which fail, and how internal trust signals do or do not transfer externally. In practical terms, the study argues against two common over-interpretations: that a small internal macro-F1 gain implies materially safer external behavior, and that post-hoc calibration fitted in-distribution is sufficient evidence of trustworthy deployment readiness.
+This report is an exploratory external-dataset comparison with unresolved overlap and historical-code limitations, not validated clinical evidence. Its contribution is evidence: which interventions remain competitive, which fail, and how internal trust signals do or do not transfer externally. In practical terms, the study argues against two common over-interpretations: that a small internal macro-F1 gain implies materially safer external behavior, and that post-hoc calibration fitted in-distribution is sufficient evidence of trustworthy deployment readiness.
 
 \section{Limitations}
 
 \begin{itemize}
   \item The label-corruption process is simulated and class-dependent; it is not estimated from observed expert disagreement patterns.
   \item The repair protocol is simulated oracle supervision, not prospective expert annotation or a clinician-in-the-loop workflow.
-  \item External validation is limited to one official external benchmark and one fixed taxonomy-mapping choice.
+  \item External-dataset evaluation is limited to one benchmark and one fixed taxonomy-mapping choice; independence is unresolved because near-duplicate candidates remain unadjudicated.
+  \item The later MC-dropout fix aligns sample IDs across shuffled passes and restores module modes after failure. Historical runs have not been repeated with that fix, so these tables must not be described as results from the corrected code.
   \item Seed-paired statistical reporting is available for the prespecified main comparisons, but its resolution is limited by five-seed main runs and a three-seed GCE anchor.
   \item Perceptual-hash overlap candidates were not exhaustively adjudicated manually, so only the zero exact-duplicate result is definitive.
   \item No clinician reader study, workflow study, or deployment evaluation is included.
@@ -248,7 +250,7 @@ The paper is therefore strongest when framed as an externally validated experime
 
 \section{Conclusion}
 
-TrustQueryNet is now a credible applied research package for trustworthy dermatoscopic classification under noisy supervision. The final evidence shows that internal gains do not guarantee external trustworthiness, that trusted-label repair must be judged against strong baselines including random repair, and that robust-loss substitution can fail outright in this regime. These are publishable applied findings when presented honestly and with external validation.
+The recorded runs show substantial degradation on the external dataset and no established repair advantage over the main controls. They support retaining matched-budget random and no-repair baselines, examining calibration under dataset shift, and reporting negative outcomes. Resolving near-duplicate candidates and rerunning the corrected uncertainty pipeline are necessary before drawing stronger conclusions. No clinical utility, peer review or publication acceptance is claimed.
 
 \bibliographystyle{unsrtnat}
 \bibliography{references}
