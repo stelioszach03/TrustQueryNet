@@ -7,9 +7,9 @@ An experimental image-classification pipeline for studying label repair, uncerta
 ## What is implemented
 
 - Configurable `timm` backbones and PyTorch training, label-noise injection and data splits.
-- MC dropout, temperature scaling, acquisition strategies and selective-prediction metrics.
+- Explicit head dropout with fail-closed MC capability checks, temperature scaling, acquisition strategies and selective-prediction metrics. [Mechanism and calibration details](docs/MC_DROPOUT_MECHANISM.md).
 - Multiseed aggregation, paired comparisons and scripts for HAM10000/ISIC data preparation.
-- [Complete Hamming-radius candidate search](docs/OVERLAP_SEARCH_V2.md) for future image audits, tested against brute force; explicit legacy mode preserves the historical incomplete screen. A complete cross-dataset image audit remains outstanding.
+- [Complete Hamming-radius candidate search](docs/OVERLAP_SEARCH_V2.md), tested against brute force; explicit legacy mode preserves the historical incomplete screen. The [complete cross-dataset audit](artifacts/cross-pixel-audit/v1-2026-09-24/REPORT.md) now records actual image hashes and exhaustive candidate counts.
 
 ## Recorded evidence
 
@@ -25,6 +25,14 @@ The tracked [internal tables](artifacts/paper_tables/internal_main/ablation_tabl
 The five-seed paired intervals do not establish an advantage for trusted repair. The clean-label reference uses three seeds. External calibrated ECE is approximately 0.20; this work does not establish clinical safety or useful clinical triage.
 
 The [September 24 HAM-only pixel audit](artifacts/ham-pixel-audit/v1-2026-09-24/REPORT.md) decoded all **10,015 images** without errors. It found **two pairs with identical decoded pixels**, despite zero byte-identical files. Both pairs share their persisted split and metadata lesion ID. No exact-pixel group or metadata lesion group spans train/validation/test in the recovered split. This checks the recovered HAM inputs; it does not establish patient independence, resolve cross-ISIC overlap, or change the historical model results. The [frozen protocol](docs/HAM_PIXEL_AUDIT_PROTOCOL_V1.md) and aggregate receipts are public; raw images and per-image identifiers remain private.
+
+The subsequent [complete cross-dataset audit](artifacts/cross-pixel-audit/v1-2026-09-24/REPORT.md) decoded **18,253 images** with zero errors and found **zero cross-dataset byte-identical or canonical-pixel-identical pairs**. It exhaustively screened all 82,503,570 cross pairs: 37,712 radius 4 dHash candidates across all external images, or 29,295 across the 6,191 mapped images. All remain unadjudicated nonexact similarity candidates. An independent brute-force reconciliation matched the complete search; the old 14,185 candidates were also reproduced exactly. Public artifacts contain aggregates/hashes only.
+
+## New frozen-feature pilot
+
+The [September 24 RunPod pilot](artifacts/feature-repair-pilot/v1-2026-09-24/REPORT.md) completed two fixed seeds, three matched repair arms and both deterministic/MC predictors. It trained new heads on frozen ImageNet-pretrained features; it did **not** retrain the historical full CNN. Each repair strategy received 351 simulated oracle queries and the same continuation budget.
+
+Calibrated MC-mean HAM balanced accuracy was **0.5279 / 0.5275 / 0.5276** for no repair/random repair/BALD repair. Full external balanced accuracy was around 0.35 with ECE around 0.20. These results do **not** establish a BALD advantage or clinical usefulness. Full metrics, negative outcomes, class support, source/input hashes and the unresolved-overlap sensitivity are reported. The experiment ran on one RunPod RTX 4090; no real-data pilot ran on the laptop.
 
 ## Local checks
 
@@ -44,7 +52,7 @@ Tests use small CPU fixtures. They do not reproduce the full study or download m
 - Label corruption and trusted repair are simulated, not real expert relabeling.
 - Five main seeds, three reference seeds and one backbone/dataset pair limit inference; no comparison with every established noisy-label method.
 - Recorded runs did not enforce cuDNN determinism. Seeds alone do not guarantee bitwise reproduction.
-- The historical cross-dataset audit reported zero byte-identical encoded files; cross-dataset decoded-pixel and lesion overlap remain unmeasured. Its 14,185 unadjudicated dHash candidates come from a non-exhaustive shared-prefix screen that excludes distance zero. A [recovered CSV audit](docs/OVERLAP_METADATA_AUDIT_2026-09-24.md) reconciles candidate counts and mappings, but external metadata lacks lesion IDs and external leakage has not been excluded. The new HAM-only audit cannot resolve this without the ISIC images.
-- MC-dropout predictions now align sample IDs across shuffled passes and restore module modes on failure. This code fix does not retrospectively rerun or validate historical result tables.
+- The historical screen's 14,185 candidates were incomplete. The new complete screen found additional candidates, including distance zero and cross-prefix neighbors; near similarity is not proof of image or patient duplication. External metadata lacks lesion/patient IDs, so external leakage and patient independence remain unresolved despite zero exact pixel matches. Official downloaded image names/sizes match the historical inventory, but historical Drive image byte identity cannot be proved without its earlier checksums.
+- MC-dropout predictions align sample IDs, verify an exercised stochastic path, restore module modes on failure and calibrate the same predictive mean on validation data. Archived main HAM runs used softmax confidence; these code fixes do not retrospectively rerun or validate their tables. New head-dropout checkpoints require their matching architecture.
 
 [MIT license](LICENSE). Dataset and pretrained-weight terms remain separate.

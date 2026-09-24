@@ -1,0 +1,72 @@
+{
+  "allocations": 3,
+  "real_data_experiments": 1,
+  "attempts": [
+    {
+      "setup_attempt": 1,
+      "created_at_utc": "2026-09-24T21:40:17.963967+00:00",
+      "termination_verified_at_utc": "2026-09-24T21:43:34.826436+00:00",
+      "allocation_seconds": 196.86246871948242,
+      "allocation_rate_usd_per_hour": 0.74,
+      "rate_times_elapsed_estimate_usd": 0.04046617412567139,
+      "real_data_experiment_started": false,
+      "status": "setup_failed",
+      "failure_category": "numpy_api_compatibility",
+      "private_execution_receipt_sha256": "1addafc67cf4ed533f30f6e5223e40481207ef7d4780555345a4cf9871287141",
+      "provider_itemized_billing_records": 0
+    },
+    {
+      "setup_attempt": 2,
+      "created_at_utc": "2026-09-24T21:47:25.837270+00:00",
+      "termination_verified_at_utc": "2026-09-24T21:50:52.147215+00:00",
+      "allocation_seconds": 206.30994510650635,
+      "allocation_rate_usd_per_hour": 0.74,
+      "rate_times_elapsed_estimate_usd": 0.04240815538300408,
+      "real_data_experiment_started": false,
+      "status": "setup_failed",
+      "failure_category": "vps_to_pod_transfer_timeout",
+      "private_execution_receipt_sha256": "cedb25640024a4bc71405e34978ff313b014df48f711422d2a4b03fd2b3f8147",
+      "provider_itemized_billing_records": 0
+    },
+    {
+      "setup_attempt": 3,
+      "created_at_utc": "2026-09-24T21:53:17.543398+00:00",
+      "termination_verified_at_utc": "2026-09-24T21:58:50.709395+00:00",
+      "allocation_seconds": 333.1659965515137,
+      "allocation_rate_usd_per_hour": 0.74,
+      "rate_times_elapsed_estimate_usd": 0.06848412151336669,
+      "real_data_experiment_started": true,
+      "status": "experiment_complete",
+      "failure_category": null,
+      "private_execution_receipt_sha256": "d9f6ab87d78ee7dd5d6b77e603619dfb9541bcfe364d530af1faabd7f61cb090",
+      "provider_itemized_billing_records": 0
+    }
+  ],
+  "total_rate_times_elapsed_estimate_usd": 0.15135845102204215,
+  "observed_account_balance_decrease_usd": 0.15147008710000165,
+  "cost_interpretation": "Rate times API-observed allocation lifetime is an estimate. Separately measured account balance decrease is not a settled itemized invoice; provider billing endpoint returned no records at final check. No other account pods were active.",
+  "active_pods_at_final_check": 0,
+  "current_provider_spend_usd_per_hour": 0,
+  "termination_and_key_cleanup_confirmed": true,
+  "container_image": "runpod/pytorch@sha256:61a4aafb0094cd773f11eefa378929d5a687bd775febeb78eac62fc824141fb5",
+  "image_tag": "2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04",
+  "actual_torch": "2.4.1+cu124",
+  "actual_torchvision": "0.19.1+cu124",
+  "tag_runtime_discrepancy": "The tag names torch2.4.0; the immutable image actually supplied torch2.4.1/torchvision0.19.1, recorded before execution.",
+  "limits": {
+    "concurrent_pods": 1,
+    "each_pod_lease_seconds": 3600,
+    "real_experiment_seconds": 1800,
+    "combined_authorized_spend_ceiling_usd": 3
+  },
+  "first_attempt_synthetic_tests": {
+    "passed": 85,
+    "failed": 4,
+    "failure": "Existing np.trapezoid unavailable under NumPy1.26.4; fixed using identical explicit trapezoidal sum before experiment/source freeze"
+  },
+  "completed_attempt_synthetic_tests": {
+    "passed": 90,
+    "failed": 0
+  },
+  "laptop_real_data_experiment": false
+}

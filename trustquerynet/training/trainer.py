@@ -27,7 +27,7 @@ from trustquerynet.models.backbones import create_backbone, forward_with_embeddi
 from trustquerynet.noise.base import build_noise_model
 from trustquerynet.training.checkpointing import checkpoint_name_for_policy, load_checkpoint, save_checkpoint
 from trustquerynet.training.reproducibility import choose_device, set_seed
-from trustquerynet.uncertainty.mc_dropout import predict_mc_dropout
+from trustquerynet.uncertainty.mc_dropout import predict_mc_dropout, require_mc_dropout
 from trustquerynet.uncertainty.temperature_scaling import fit_temperature
 
 
@@ -322,6 +322,24 @@ def _write_manifests(output_dir: Path, bundle, noise_info: Dict[str, Any], cfg: 
         yaml.safe_dump(cfg, handle, sort_keys=False)
 
 
+def _prediction_basis(reference, mc_outputs):
+    """Keep calibration and uncalibrated evaluation on the same predictor."""
+    if mc_outputs is None:
+        return reference["logits"], reference["probs"], "deterministic_logits"
+    ids = np.asarray(mc_outputs["indices"])
+    positions = {value: index for index, value in enumerate(ids.tolist())}
+    target_ids = np.asarray(reference["indices"])
+    if len(positions) != len(ids) or len(set(target_ids.tolist())) != len(target_ids) or set(positions) != set(target_ids.tolist()):
+        raise ValueError("MC calibration sample identities differ from deterministic evaluation")
+    order = [positions[value] for value in target_ids.tolist()]
+    if not np.array_equal(np.asarray(mc_outputs["labels"])[order], reference["labels"]):
+        raise ValueError("MC calibration labels differ from evaluation labels")
+    probabilities = np.asarray(mc_outputs["mean_probs"])[order]
+    if probabilities.ndim != 2 or not np.isfinite(probabilities).all() or (probabilities < 0).any() or not np.allclose(probabilities.sum(axis=1), 1.0, atol=1e-5):
+        raise ValueError("Invalid MC predictive probabilities")
+    return np.log(np.clip(probabilities, 1e-12, 1.0)), probabilities, "log_mc_mean_probabilities"
+
+
 def _compute_bootstrap_summary(y_true: np.ndarray, probs: np.ndarray, eval_cfg: Dict[str, Any]) -> Dict[str, Any]:
     n_bootstrap = int(eval_cfg.get("bootstrap_samples", 0))
     if n_bootstrap <= 0:
@@ -376,7 +394,16 @@ def train_one_run(cfg, dataset_bundle=None, output_dir=None, apply_noise: bool =
         pretrained=bool(cfg["training"].get("pretrained", True)),
         num_classes=num_classes,
         img_size=int(cfg["dataset"]["img_size"]),
+        mc_dropout_head_rate=cfg["training"].get("mc_dropout_head_rate", 0.0),
     ).to(device)
+    if cfg.get("uncertainty", {}).get("method", "softmax").lower() == "mc_dropout" or (
+        cfg.get("active_learning", {}).get("enabled", False)
+        and cfg.get("active_learning", {}).get("method", "").lower() == "bald"
+    ):
+        require_mc_dropout(model)
+        requested_samples = cfg.get("uncertainty", {}).get("mc_dropout_samples", 8)
+        if type(requested_samples) is not int or requested_samples < 2:
+            raise ValueError("MC dropout requires an integer sample count of at least 2 before training")
     use_amp = _amp_enabled(cfg, device)
     scaler = _create_grad_scaler(use_amp)
 
@@ -502,23 +529,26 @@ def train_one_run(cfg, dataset_bundle=None, output_dir=None, apply_noise: bool =
 
     uncertainty_cfg = cfg.get("uncertainty", {})
     uncertainty_method = uncertainty_cfg.get("method", "softmax").lower()
-    mc_samples = int(uncertainty_cfg.get("mc_dropout_samples", 8))
+    mc_samples = uncertainty_cfg.get("mc_dropout_samples", 8)
     need_train_mc = uncertainty_method == "mc_dropout" or (
         cfg.get("active_learning", {}).get("enabled", False)
         and cfg.get("active_learning", {}).get("method", "").lower() == "bald"
     )
     train_mc_outputs = None
+    val_mc_outputs = None
     test_mc_outputs = None
     if need_train_mc:
         train_mc_outputs = predict_mc_dropout(model, train_eval_loader, device, num_samples=mc_samples)
     if uncertainty_method == "mc_dropout":
+        val_mc_outputs = predict_mc_dropout(model, val_loader, device, num_samples=mc_samples)
         test_mc_outputs = predict_mc_dropout(model, test_loader, device, num_samples=mc_samples)
 
-    scaler = fit_temperature(val_outputs["logits"], val_outputs["labels"])
+    val_calibration_logits, _, calibration_basis = _prediction_basis(val_outputs, val_mc_outputs)
+    test_calibration_logits, test_probs_for_metrics, _ = _prediction_basis(test_outputs, test_mc_outputs)
+    scaler = fit_temperature(val_calibration_logits, val_outputs["labels"])
     calibrated_test_probs = (
-        scaler.predict_proba(torch.tensor(test_outputs["logits"], dtype=torch.float32)).detach().numpy()
+        scaler.predict_proba(torch.tensor(test_calibration_logits, dtype=torch.float32)).detach().numpy()
     )
-    test_probs_for_metrics = test_mc_outputs["mean_probs"] if test_mc_outputs is not None else test_outputs["probs"]
 
     test_metrics = compute_all(test_outputs["labels"], test_probs_for_metrics, thresholds=thresholds)
     calibrated_metrics = compute_all(test_outputs["labels"], calibrated_test_probs, thresholds=thresholds)
@@ -536,6 +566,11 @@ def train_one_run(cfg, dataset_bundle=None, output_dir=None, apply_noise: bool =
         "history": history,
         "noise": noise_info,
         "uncertainty_method": uncertainty_method,
+        "calibration_basis": calibration_basis,
+        "mc_dropout_mechanism": {"head_rate": cfg["training"].get("mc_dropout_head_rate", 0.0),
+            "train": train_mc_outputs.get("mechanism") if train_mc_outputs is not None else None,
+            "validation": val_mc_outputs.get("mechanism") if val_mc_outputs is not None else None,
+            "test": test_mc_outputs.get("mechanism") if test_mc_outputs is not None else None},
         "repair_protocol": (
             "simulated_oracle_trusted_label_repair"
             if cfg.get("active_learning", {}).get("enabled", False)

@@ -33,7 +33,8 @@ def aurc_from_curve(rc_df: pd.DataFrame) -> float:
     risk = curve["selective_risk"].to_numpy(dtype=np.float64)
     if len(coverage) == 1:
         return float(risk[0] * coverage[0])
-    return float(np.trapezoid(risk, coverage))
+    # Same trapezoidal rule on NumPy1.x (declared supported) and NumPy2.x.
+    return float(np.sum(np.diff(coverage) * (risk[1:] + risk[:-1]) / 2.0))
 
 
 def default_threshold_grid(num: int = 101) -> np.ndarray:
