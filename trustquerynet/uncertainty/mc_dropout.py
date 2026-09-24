@@ -10,20 +10,36 @@ import torch.nn as nn
 
 from trustquerynet.models.backbones import forward_with_embeddings
 
+_DROPOUT_TYPES = (nn.Dropout, nn.Dropout1d, nn.Dropout2d, nn.Dropout3d, nn.AlphaDropout, nn.FeatureAlphaDropout)
+
+
+def stochastic_dropout_modules(model):
+    return [(name, module) for name, module in model.named_modules()
+            if isinstance(module, _DROPOUT_TYPES) and 0 < module.p < 1]
+
+
+def require_mc_dropout(model):
+    modules = stochastic_dropout_modules(model)
+    if not modules:
+        raise ValueError("MC dropout requires a nonzero registered dropout module; configure training.mc_dropout_head_rate before training")
+    return modules
+
 
 def _enable_dropout(module: nn.Module) -> None:
-    if isinstance(
-        module,
-        (nn.Dropout, nn.Dropout1d, nn.Dropout2d, nn.Dropout3d, nn.AlphaDropout, nn.FeatureAlphaDropout),
-    ):
+    if isinstance(module, _DROPOUT_TYPES):
         module.train()
 
 
 @torch.no_grad()
 def predict_mc_dropout(model, loader, device: torch.device, num_samples: int) -> Dict[str, Any]:
-    if not isinstance(num_samples, int) or isinstance(num_samples, bool) or num_samples <= 0:
-        raise ValueError("num_samples must be a positive integer")
+    if not isinstance(num_samples, int) or isinstance(num_samples, bool) or num_samples < 2:
+        raise ValueError("num_samples must be a positive integer of at least 2")
+    active_dropout = require_mc_dropout(model)
     original_modes = [(module, module.training) for module in model.modules()]
+    dropout_calls = [0]
+    def observed_dropout(*_):
+        dropout_calls[0] += 1
+    hooks = [module.register_forward_hook(observed_dropout) for _, module in active_dropout]
     sample_prob_list = []
     labels = None
     indices = None
@@ -61,10 +77,14 @@ def predict_mc_dropout(model, loader, device: torch.device, num_samples: int) ->
                     raise ValueError("MC dropout labels changed between passes")
             sample_prob_list.append(current_probs)
     finally:
+        for hook in hooks:
+            hook.remove()
         # Restore each module, including intentionally frozen batch-normalization layers.
         for module, training in original_modes:
             module.training = training
 
+    if not dropout_calls[0]:
+        raise ValueError("Configured dropout modules were not exercised by this model's forward path")
     stacked = np.stack(sample_prob_list, axis=0)
     return {
         "samples": stacked,
@@ -72,4 +92,7 @@ def predict_mc_dropout(model, loader, device: torch.device, num_samples: int) ->
         "labels": labels,
         "indices": indices,
         "embeddings": mean_embeddings,
+        "mechanism": {"dropout_modules": [{"name": name, "p": module.p} for name, module in active_dropout],
+                      "dropout_forward_calls": dropout_calls[0], "sample_count": num_samples,
+                      "identical_probability_passes": all(np.array_equal(stacked[0], sample) for sample in stacked[1:])},
     }

@@ -1,0 +1,144 @@
+{
+  "complete_radius_screen": {
+    "all_distance_histogram": {
+      "0": 80,
+      "1": 714,
+      "2": 3221,
+      "3": 9752,
+      "4": 23945
+    },
+    "all_external_candidate_pairs": 37712,
+    "all_pixel_unconfirmed_candidate_pairs": 37712,
+    "bits": 64,
+    "completeness_scope": "Complete within the declared 64-bit Hamming radius over successfully decoded inputs; not complete for all image transformations or lesion identity",
+    "cross_prefix_neighbors_included": true,
+    "ham_split_pair_counts": {
+      "test": 5097,
+      "train": 26590,
+      "val": 6025
+    },
+    "mapped_distance_histogram": {
+      "0": 63,
+      "1": 576,
+      "2": 2570,
+      "3": 7692,
+      "4": 18394
+    },
+    "mapped_external_candidate_pairs": 29295,
+    "mapped_pixel_unconfirmed_candidate_pairs": 29295,
+    "radius": 4,
+    "unique_external_images": 1964,
+    "unique_ham_images": 1944,
+    "unique_mapped_external_images": 1455,
+    "zero_distance_included": true
+  },
+  "decoded_counts": {
+    "ham": 10015,
+    "isic": 8238
+  },
+  "elapsed_seconds": 58.652171541936696,
+  "error_counts": {},
+  "exact_equality": {
+    "canonical_pixels": {
+      "ham_split_pair_counts": {},
+      "mapped_external_pairs": 0,
+      "pairs": 0,
+      "unique_external_images": 0,
+      "unique_ham_images": 0
+    },
+    "encoded": {
+      "ham_split_pair_counts": {},
+      "mapped_external_pairs": 0,
+      "pairs": 0,
+      "unique_external_images": 0,
+      "unique_ham_images": 0
+    }
+  },
+  "external_identity_adjudication": "No external lesion/patient IDs available; perceptual candidates remain unresolved unless exact encoded/canonical pixels match. Nonmatching hashes do not establish independent patients.",
+  "finished_at_utc": "2026-09-24T20:57:35.657282+00:00",
+  "freeze_sha256": "975b0b911e616eaab1441e75459e196d3091fcd049443927178807af63c5f61e",
+  "historical_metrics_changed": false,
+  "historical_reconciliation": {
+    "exact_historical_screen_reproduced": true,
+    "historical_pairs": 14185,
+    "historical_rows_not_reproduced": 0,
+    "identical_pair_and_distance_rows": 14185,
+    "new_rows_in_recomputed_legacy": 0,
+    "recomputed_legacy_pairs": 14185
+  },
+  "icc_profiles": {
+    "ham": 0,
+    "isic": 0
+  },
+  "inputs": {
+    "dataset_license": "CC-BY-NC-4.0",
+    "external_lesion_or_patient_identifiers_available": false,
+    "external_mapped_images": 6191,
+    "external_official_names_and_sizes_match_drive_inventory": true,
+    "external_source_class_counts": {
+      "AK": 374,
+      "BCC": 975,
+      "BKL": 660,
+      "DF": 91,
+      "MEL": 1327,
+      "NV": 2495,
+      "SCC": 165,
+      "UNK": 2047,
+      "VASC": 104
+    },
+    "files_sha256": {
+      "ham_metadata": "e39478d4eb8e59991169c8f84f806222f8f6df9ce14c0ddc1e6bc0dbddcdfa6b",
+      "ham_receipt": "6b64c0dca66d779eee640009a54832cf2a706d15ac941f398f777bb368822fbb",
+      "historical_candidates": "1284f5855d7a7645c349484a81fbb80036075af09063d4ec28574a4951fec65c",
+      "isic_ground_truth": "2efa18419283a388080c97a02d2341de4fcb7fd696cf8d966f1534eed90155fe",
+      "isic_metadata": "1424022e92b6db4baae0b6e89bb7d4e71689a7ddaabc37c4922c92766dd69670",
+      "isic_receipt": "76bda0e8525d9aebf566e9e9036b680ce37a9a1a6471308b04ff1399d2ae6a9d",
+      "official_download": "d9637445ec2e1d65134df4c3a2a7ed911a3c7a7708a465db338258a511fd5e2e",
+      "splits": "cbd1058f68e8e32ffe538a2d96bba2b26e90c73d23072ef48a255adb685d886f"
+    },
+    "ham_images": 10015,
+    "historical_candidate_rows": 14185,
+    "historical_drive_image_byte_identity_proven": false,
+    "isic_images": 8238,
+    "official_archive_sha256": "080a86308719d0da651ef655498fcd7c41d441a43ea98e27add2e49add498162",
+    "official_archive_url": "https://isic-archive.s3.amazonaws.com/challenges/2019/ISIC_2019_Test_Input.zip",
+    "official_metadata_byte_identity_verified": true,
+    "split_validation": {
+      "available": true,
+      "group_ids_match_metadata": true,
+      "interpretation": "Recovered persisted split, referenced by archived configs; no original execution-time split checksum was recorded",
+      "metadata_lesion_groups_spanning_splits": 0,
+      "row_count": 10015,
+      "split_counts": {
+        "test": 1485,
+        "train": 7028,
+        "val": 1502
+      }
+    }
+  },
+  "new_model_training_or_accuracy_result": false,
+  "orientation_transforms": {
+    "ham": 0,
+    "isic": 0
+  },
+  "private_artifact_sha256": {
+    "complete-radius4.csv": "230d2554f3774c2be8a58dc5538f52899cec9484d438ca90cad41f621b2ed8d8",
+    "errors.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "exact-canonical_pixels.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "exact-encoded.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "ham-images.jsonl": "75b548b899a50c36e99b2b7c85d5c044666ad97709664436a23acbf8c5abf96f",
+    "isic-images.jsonl": "f29716fdcff28ea55df58b739e6af7cb53e0f88a10fd3be15229c4bb46866d71",
+    "legacy-reconciliation.json": "d0a908898255b2592f9822abcde4f7ff7a613916b98130429a5f369d402420b5"
+  },
+  "protocol": "trustquery-cross-pixels-complete-radius-v1",
+  "runtime": {
+    "architecture": "arm64",
+    "jpeg_decoder": "6.2",
+    "libjpeg_turbo": "3.1.4.1",
+    "pillow": "12.3.0",
+    "platform": "Darwin",
+    "python": "3.12.13"
+  },
+  "started_at_utc": "2026-09-24T20:56:37.005209+00:00",
+  "status": "complete"
+}

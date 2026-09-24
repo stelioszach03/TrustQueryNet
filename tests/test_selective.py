@@ -1,4 +1,6 @@
 import numpy as np
+import pandas as pd
+import pytest
 
 from trustquerynet.eval.selective import aurc_from_curve, risk_coverage_curve
 
@@ -29,3 +31,9 @@ def test_aurc_is_non_negative_for_valid_curve():
     y_true = np.array([0, 0, 1, 1])
     curve = risk_coverage_curve(y_true, probs, thresholds=np.linspace(0.0, 1.0, 11))
     assert aurc_from_curve(curve) >= 0.0
+
+
+def test_aurc_supports_numpy_1_and_2_without_version_specific_function(monkeypatch):
+    monkeypatch.delattr(np, "trapezoid", raising=False)
+    curve = pd.DataFrame({"coverage": [0, .5, 1], "selective_risk": [0, .2, .4]})
+    assert aurc_from_curve(curve) == pytest.approx(.2)

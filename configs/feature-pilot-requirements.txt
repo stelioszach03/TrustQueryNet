@@ -1,0 +1,13 @@
+# RunPod image supplies torch2.4.0 / torchvision0.19.0 / CUDA12.4.
+# Install before freeze; pip freeze is retained with the private runtime receipt.
+numpy==1.26.4
+Pillow==11.1.0
+timm==1.0.15
+pandas==2.2.3
+scikit-learn==1.6.1
+scipy==1.15.2
+matplotlib==3.10.1
+PyYAML==6.0.2
+tqdm==4.67.1
+safetensors==0.5.3
+pytest==8.3.5

@@ -1,0 +1,673 @@
+{
+  "source_results_sha256": "0f2332d674689c46bb2465e1afbe66fb25f5e20c6b213f8123a75ccc6978dd64",
+  "freeze_sha256": "f5d06faf0c2e5c018376cde830b50fba03b4e186cc4f061da7d98ddc7144dbd8",
+  "summary": [
+    {
+      "cohort": "test",
+      "predictor": "deterministic",
+      "arm": "no_repair",
+      "calibrated": {
+        "balanced_accuracy": {
+          "mean": 0.5330013009878161,
+          "minimum": 0.5057524660935574,
+          "maximum": 0.5602501358820747
+        },
+        "macro_f1": {
+          "mean": 0.34639369634707895,
+          "minimum": 0.3213232159607565,
+          "maximum": 0.3714641767334013
+        },
+        "accuracy": {
+          "mean": 0.5,
+          "minimum": 0.45521885521885525,
+          "maximum": 0.5447811447811448
+        },
+        "ece": {
+          "mean": 0.061487017065186285,
+          "minimum": 0.05481360104148235,
+          "maximum": 0.06816043308889022
+        },
+        "nll": {
+          "mean": 1.4260354522649914,
+          "minimum": 1.3578223192216023,
+          "maximum": 1.4942485853083802
+        },
+        "brier": {
+          "mean": 0.6618342106833963,
+          "minimum": 0.6225993202054245,
+          "maximum": 0.701069101161368
+        }
+      }
+    },
+    {
+      "cohort": "test",
+      "predictor": "deterministic",
+      "arm": "random_repair",
+      "calibrated": {
+        "balanced_accuracy": {
+          "mean": 0.5377801028473213,
+          "minimum": 0.5172046133699656,
+          "maximum": 0.558355592324677
+        },
+        "macro_f1": {
+          "mean": 0.3607978972228777,
+          "minimum": 0.3378203701581543,
+          "maximum": 0.3837754242876011
+        },
+        "accuracy": {
+          "mean": 0.5326599326599326,
+          "minimum": 0.49764309764309766,
+          "maximum": 0.5676767676767677
+        },
+        "ece": {
+          "mean": 0.06024900594544331,
+          "minimum": 0.04836926446217879,
+          "maximum": 0.07212874742870783
+        },
+        "nll": {
+          "mean": 1.367801101271734,
+          "minimum": 1.296777887495179,
+          "maximum": 1.438824315048289
+        },
+        "brier": {
+          "mean": 0.6331091815257959,
+          "minimum": 0.5951181841136507,
+          "maximum": 0.6711001789379409
+        }
+      }
+    },
+    {
+      "cohort": "test",
+      "predictor": "deterministic",
+      "arm": "bald_repair",
+      "calibrated": {
+        "balanced_accuracy": {
+          "mean": 0.548001429674807,
+          "minimum": 0.5448012277820506,
+          "maximum": 0.5512016315675635
+        },
+        "macro_f1": {
+          "mean": 0.3540174915861657,
+          "minimum": 0.3293848375655088,
+          "maximum": 0.37865014560682264
+        },
+        "accuracy": {
+          "mean": 0.5131313131313131,
+          "minimum": 0.46060606060606063,
+          "maximum": 0.5656565656565656
+        },
+        "ece": {
+          "mean": 0.05764251702562327,
+          "minimum": 0.05052056530308645,
+          "maximum": 0.0647644687481601
+        },
+        "nll": {
+          "mean": 1.394673155541193,
+          "minimum": 1.3167936083794107,
+          "maximum": 1.4725527027029754
+        },
+        "brier": {
+          "mean": 0.6504451473024881,
+          "minimum": 0.6067402774123453,
+          "maximum": 0.694150017192631
+        }
+      }
+    },
+    {
+      "cohort": "test",
+      "predictor": "mc_mean",
+      "arm": "no_repair",
+      "calibrated": {
+        "balanced_accuracy": {
+          "mean": 0.5278947396871472,
+          "minimum": 0.5054436492447841,
+          "maximum": 0.5503458301295102
+        },
+        "macro_f1": {
+          "mean": 0.3401063319977853,
+          "minimum": 0.31503186744340506,
+          "maximum": 0.3651807965521655
+        },
+        "accuracy": {
+          "mean": 0.49057239057239055,
+          "minimum": 0.4417508417508417,
+          "maximum": 0.5393939393939394
+        },
+        "ece": {
+          "mean": 0.052859428449712635,
+          "minimum": 0.048920277985258144,
+          "maximum": 0.056798578914167126
+        },
+        "nll": {
+          "mean": 1.448299711188261,
+          "minimum": 1.3799279511521727,
+          "maximum": 1.5166714712243492
+        },
+        "brier": {
+          "mean": 0.6719689169922243,
+          "minimum": 0.6343917688585989,
+          "maximum": 0.7095460651258495
+        }
+      }
+    },
+    {
+      "cohort": "test",
+      "predictor": "mc_mean",
+      "arm": "random_repair",
+      "calibrated": {
+        "balanced_accuracy": {
+          "mean": 0.5274825183141487,
+          "minimum": 0.5183272733672498,
+          "maximum": 0.5366377632610476
+        },
+        "macro_f1": {
+          "mean": 0.3472866006547863,
+          "minimum": 0.32858101404102075,
+          "maximum": 0.3659921872685518
+        },
+        "accuracy": {
+          "mean": 0.5164983164983166,
+          "minimum": 0.48282828282828283,
+          "maximum": 0.5501683501683502
+        },
+        "ece": {
+          "mean": 0.05347567641173148,
+          "minimum": 0.04559140039814843,
+          "maximum": 0.06135995242531453
+        },
+        "nll": {
+          "mean": 1.390746317344944,
+          "minimum": 1.3188906241673592,
+          "maximum": 1.4626020105225286
+        },
+        "brier": {
+          "mean": 0.6438468440316816,
+          "minimum": 0.6072011374026539,
+          "maximum": 0.6804925506607093
+        }
+      }
+    },
+    {
+      "cohort": "test",
+      "predictor": "mc_mean",
+      "arm": "bald_repair",
+      "calibrated": {
+        "balanced_accuracy": {
+          "mean": 0.5275567128865009,
+          "minimum": 0.5256844253296551,
+          "maximum": 0.5294290004433467
+        },
+        "macro_f1": {
+          "mean": 0.3417418154600481,
+          "minimum": 0.32276076327621156,
+          "maximum": 0.3607228676438846
+        },
+        "accuracy": {
+          "mean": 0.4973063973063973,
+          "minimum": 0.4444444444444444,
+          "maximum": 0.5501683501683502
+        },
+        "ece": {
+          "mean": 0.05717313833509632,
+          "minimum": 0.05100072171752301,
+          "maximum": 0.06334555495266962
+        },
+        "nll": {
+          "mean": 1.4163328442201495,
+          "minimum": 1.3378931584066625,
+          "maximum": 1.4947725300336363
+        },
+        "brier": {
+          "mean": 0.6606890182625481,
+          "minimum": 0.6185505724355668,
+          "maximum": 0.7028274640895295
+        }
+      }
+    },
+    {
+      "cohort": "external_full",
+      "predictor": "deterministic",
+      "arm": "no_repair",
+      "calibrated": {
+        "balanced_accuracy": {
+          "mean": 0.3505132866316923,
+          "minimum": 0.33599213079571905,
+          "maximum": 0.36503444246766553
+        },
+        "macro_f1": {
+          "mean": 0.2640256202405925,
+          "minimum": 0.26164134611186307,
+          "maximum": 0.2664098943693219
+        },
+        "accuracy": {
+          "mean": 0.3287029559037312,
+          "minimum": 0.3186884186722662,
+          "maximum": 0.3387174931351963
+        },
+        "ece": {
+          "mean": 0.20818112377318632,
+          "minimum": 0.1832452644330006,
+          "maximum": 0.23311698311337206
+        },
+        "nll": {
+          "mean": 2.004345460901344,
+          "minimum": 1.9143290754618911,
+          "maximum": 2.0943618463407967
+        },
+        "brier": {
+          "mean": 0.8641931514270895,
+          "minimum": 0.8401584265950981,
+          "maximum": 0.8882278762590811
+        }
+      }
+    },
+    {
+      "cohort": "external_full",
+      "predictor": "deterministic",
+      "arm": "random_repair",
+      "calibrated": {
+        "balanced_accuracy": {
+          "mean": 0.3550010835533858,
+          "minimum": 0.3468600856700022,
+          "maximum": 0.36314208143676935
+        },
+        "macro_f1": {
+          "mean": 0.2740146613658996,
+          "minimum": 0.2681486957573694,
+          "maximum": 0.2798806269744297
+        },
+        "accuracy": {
+          "mean": 0.34840898077854954,
+          "minimum": 0.33484089807785494,
+          "maximum": 0.3619770634792441
+        },
+        "ece": {
+          "mean": 0.21097567187331254,
+          "minimum": 0.19165583240824124,
+          "maximum": 0.23029551133838383
+        },
+        "nll": {
+          "mean": 2.00266128108163,
+          "minimum": 1.9146161896925353,
+          "maximum": 2.090706372470725
+        },
+        "brier": {
+          "mean": 0.8561046988848584,
+          "minimum": 0.8333602589192024,
+          "maximum": 0.8788491388505144
+        }
+      }
+    },
+    {
+      "cohort": "external_full",
+      "predictor": "deterministic",
+      "arm": "bald_repair",
+      "calibrated": {
+        "balanced_accuracy": {
+          "mean": 0.3537798772894809,
+          "minimum": 0.34523233272141374,
+          "maximum": 0.36232742185754807
+        },
+        "macro_f1": {
+          "mean": 0.27123691267395744,
+          "minimum": 0.270683451835549,
+          "maximum": 0.27179037351236596
+        },
+        "accuracy": {
+          "mean": 0.34291713778064936,
+          "minimum": 0.3382329187530286,
+          "maximum": 0.3476013568082701
+        },
+        "ece": {
+          "mean": 0.20918583801698265,
+          "minimum": 0.1915094890524778,
+          "maximum": 0.2268621869814875
+        },
+        "nll": {
+          "mean": 1.9845079582454068,
+          "minimum": 1.918527063561226,
+          "maximum": 2.0504888529295875
+        },
+        "brier": {
+          "mean": 0.853568384714375,
+          "minimum": 0.8380643843728677,
+          "maximum": 0.8690723850558824
+        }
+      }
+    },
+    {
+      "cohort": "external_full",
+      "predictor": "mc_mean",
+      "arm": "no_repair",
+      "calibrated": {
+        "balanced_accuracy": {
+          "mean": 0.35004485710133526,
+          "minimum": 0.341081613029135,
+          "maximum": 0.35900810117353554
+        },
+        "macro_f1": {
+          "mean": 0.26343188731415257,
+          "minimum": 0.25738746340511776,
+          "maximum": 0.2694763112231874
+        },
+        "accuracy": {
+          "mean": 0.3263608463899208,
+          "minimum": 0.3119043773219189,
+          "maximum": 0.34081731545792276
+        },
+        "ece": {
+          "mean": 0.2001836877878851,
+          "minimum": 0.16953126373477406,
+          "maximum": 0.23083611184099612
+        },
+        "nll": {
+          "mean": 1.9978521299499055,
+          "minimum": 1.9104360829558926,
+          "maximum": 2.0852681769439183
+        },
+        "brier": {
+          "mean": 0.8614069844593403,
+          "minimum": 0.8371819254636875,
+          "maximum": 0.885632043454993
+        }
+      }
+    },
+    {
+      "cohort": "external_full",
+      "predictor": "mc_mean",
+      "arm": "random_repair",
+      "calibrated": {
+        "balanced_accuracy": {
+          "mean": 0.34965608351539906,
+          "minimum": 0.3476229748334176,
+          "maximum": 0.35168919219738054
+        },
+        "macro_f1": {
+          "mean": 0.2717632537492575,
+          "minimum": 0.2635709274991161,
+          "maximum": 0.27995557999939896
+        },
+        "accuracy": {
+          "mean": 0.34420933613309646,
+          "minimum": 0.3280568567275077,
+          "maximum": 0.3603618155386852
+        },
+        "ece": {
+          "mean": 0.20397841339373393,
+          "minimum": 0.17930836724534097,
+          "maximum": 0.2286484595421269
+        },
+        "nll": {
+          "mean": 1.9963439575763202,
+          "minimum": 1.9089637038070504,
+          "maximum": 2.08372421134559
+        },
+        "brier": {
+          "mean": 0.853710851050342,
+          "minimum": 0.8303488389221024,
+          "maximum": 0.8770728631785816
+        }
+      }
+    },
+    {
+      "cohort": "external_full",
+      "predictor": "mc_mean",
+      "arm": "bald_repair",
+      "calibrated": {
+        "balanced_accuracy": {
+          "mean": 0.35435663981887733,
+          "minimum": 0.3489864088012345,
+          "maximum": 0.35972687083652016
+        },
+        "macro_f1": {
+          "mean": 0.27024000995981645,
+          "minimum": 0.2680447776045215,
+          "maximum": 0.2724352423151114
+        },
+        "accuracy": {
+          "mean": 0.3385559683411404,
+          "minimum": 0.33112582781456956,
+          "maximum": 0.3459861088677112
+        },
+        "ece": {
+          "mean": 0.20179099534227402,
+          "minimum": 0.17877209664084306,
+          "maximum": 0.22480989404370494
+        },
+        "nll": {
+          "mean": 1.9766630688885671,
+          "minimum": 1.9123186873008569,
+          "maximum": 2.0410074504762776
+        },
+        "brier": {
+          "mean": 0.8507643907497487,
+          "minimum": 0.8344939056824185,
+          "maximum": 0.8670348758170789
+        }
+      }
+    },
+    {
+      "cohort": "external_candidate_excluded",
+      "predictor": "deterministic",
+      "arm": "no_repair",
+      "calibrated": {
+        "balanced_accuracy": {
+          "mean": 0.36073628338627106,
+          "minimum": 0.3438754608098232,
+          "maximum": 0.37759710596271895
+        },
+        "macro_f1": {
+          "mean": 0.27638198145567583,
+          "minimum": 0.27480147774998487,
+          "maximum": 0.27796248516136673
+        },
+        "accuracy": {
+          "mean": 0.3427998310810811,
+          "minimum": 0.33086993243243246,
+          "maximum": 0.3547297297297297
+        },
+        "ece": {
+          "mean": 0.19881961177688445,
+          "minimum": 0.1704274135157214,
+          "maximum": 0.22721181003804747
+        },
+        "nll": {
+          "mean": 1.9856649996739972,
+          "minimum": 1.9084220398688687,
+          "maximum": 2.0629079594791255
+        },
+        "brier": {
+          "mean": 0.8539007718907667,
+          "minimum": 0.8304286985701219,
+          "maximum": 0.8773728452114117
+        }
+      }
+    },
+    {
+      "cohort": "external_candidate_excluded",
+      "predictor": "deterministic",
+      "arm": "random_repair",
+      "calibrated": {
+        "balanced_accuracy": {
+          "mean": 0.36209439647040753,
+          "minimum": 0.35137848347294964,
+          "maximum": 0.37281030946786536
+        },
+        "macro_f1": {
+          "mean": 0.2847523190102593,
+          "minimum": 0.2810035269242385,
+          "maximum": 0.2885011110962802
+        },
+        "accuracy": {
+          "mean": 0.3602195945945946,
+          "minimum": 0.3458614864864865,
+          "maximum": 0.3745777027027027
+        },
+        "ece": {
+          "mean": 0.20302981669020312,
+          "minimum": 0.18160178279189546,
+          "maximum": 0.22445785058851078
+        },
+        "nll": {
+          "mean": 1.9828794524339068,
+          "minimum": 1.9055775451803088,
+          "maximum": 2.0601813596875047
+        },
+        "brier": {
+          "mean": 0.8460276742873756,
+          "minimum": 0.8231693586626168,
+          "maximum": 0.8688859899121345
+        }
+      }
+    },
+    {
+      "cohort": "external_candidate_excluded",
+      "predictor": "deterministic",
+      "arm": "bald_repair",
+      "calibrated": {
+        "balanced_accuracy": {
+          "mean": 0.3632178285780282,
+          "minimum": 0.3538869543610018,
+          "maximum": 0.37254870279505453
+        },
+        "macro_f1": {
+          "mean": 0.2831714558760011,
+          "minimum": 0.2825459276362093,
+          "maximum": 0.28379698411579296
+        },
+        "accuracy": {
+          "mean": 0.35515202702702703,
+          "minimum": 0.3486064189189189,
+          "maximum": 0.36169763513513514
+        },
+        "ece": {
+          "mean": 0.20096389022404076,
+          "minimum": 0.18001667894045445,
+          "maximum": 0.2219111015076271
+        },
+        "nll": {
+          "mean": 1.9582463225720481,
+          "minimum": 1.8982866442662092,
+          "maximum": 2.0182060008778873
+        },
+        "brier": {
+          "mean": 0.8419153629736051,
+          "minimum": 0.825048909251554,
+          "maximum": 0.8587818166956562
+        }
+      }
+    },
+    {
+      "cohort": "external_candidate_excluded",
+      "predictor": "mc_mean",
+      "arm": "no_repair",
+      "calibrated": {
+        "balanced_accuracy": {
+          "mean": 0.35561226049468236,
+          "minimum": 0.34510298023383046,
+          "maximum": 0.36612154075553427
+        },
+        "macro_f1": {
+          "mean": 0.2741901075403521,
+          "minimum": 0.26939475295120385,
+          "maximum": 0.2789854621295003
+        },
+        "accuracy": {
+          "mean": 0.33963260135135137,
+          "minimum": 0.32432432432432434,
+          "maximum": 0.3549408783783784
+        },
+        "ece": {
+          "mean": 0.1915285742520732,
+          "minimum": 0.15936582969388344,
+          "maximum": 0.223691318810263
+        },
+        "nll": {
+          "mean": 1.9781666628668482,
+          "minimum": 1.9024728452808426,
+          "maximum": 2.0538604804528537
+        },
+        "brier": {
+          "mean": 0.8509960145240596,
+          "minimum": 0.8278072014786118,
+          "maximum": 0.8741848275695073
+        }
+      }
+    },
+    {
+      "cohort": "external_candidate_excluded",
+      "predictor": "mc_mean",
+      "arm": "random_repair",
+      "calibrated": {
+        "balanced_accuracy": {
+          "mean": 0.3562281087920292,
+          "minimum": 0.3538774495023887,
+          "maximum": 0.3585787680816697
+        },
+        "macro_f1": {
+          "mean": 0.2815253043620912,
+          "minimum": 0.27470762690497114,
+          "maximum": 0.28834298181921125
+        },
+        "accuracy": {
+          "mean": 0.35483530405405406,
+          "minimum": 0.33826013513513514,
+          "maximum": 0.37141047297297297
+        },
+        "ece": {
+          "mean": 0.19756646032250058,
+          "minimum": 0.17110420267940873,
+          "maximum": 0.22402871796559243
+        },
+        "nll": {
+          "mean": 1.975545106464382,
+          "minimum": 1.8978469078230986,
+          "maximum": 2.0532433051056658
+        },
+        "brier": {
+          "mean": 0.8435340038326653,
+          "minimum": 0.8204977888753124,
+          "maximum": 0.8665702187900182
+        }
+      }
+    },
+    {
+      "cohort": "external_candidate_excluded",
+      "predictor": "mc_mean",
+      "arm": "bald_repair",
+      "calibrated": {
+        "balanced_accuracy": {
+          "mean": 0.36270019468157944,
+          "minimum": 0.35748380956116976,
+          "maximum": 0.36791657980198916
+        },
+        "macro_f1": {
+          "mean": 0.2820509573138644,
+          "minimum": 0.28060958384234785,
+          "maximum": 0.28349233078538105
+        },
+        "accuracy": {
+          "mean": 0.3510346283783784,
+          "minimum": 0.3422719594594595,
+          "maximum": 0.3597972972972973
+        },
+        "ece": {
+          "mean": 0.19377076695358533,
+          "minimum": 0.16797324195126626,
+          "maximum": 0.2195682919559044
+        },
+        "nll": {
+          "mean": 1.9498535140107989,
+          "minimum": 1.8903567162046058,
+          "maximum": 2.009350311816992
+        },
+        "brier": {
+          "mean": 0.8388692807631593,
+          "minimum": 0.8216443585756739,
+          "maximum": 0.8560942029506446
+        }
+      }
+    }
+  ],
+  "uncertainty_statement": "Means and observed ranges of two fixed seeds; no population confidence interval or significance claim"
+}

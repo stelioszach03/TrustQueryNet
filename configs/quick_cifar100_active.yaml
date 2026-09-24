@@ -1,5 +1,5 @@
-experiment_name: quick-cifar100-active
-output_dir: artifacts/runs/quick-cifar100-active
+experiment_name: quick-cifar100-active-mc-head-v2
+output_dir: artifacts/runs/quick-cifar100-active-mc-head-v2
 dataset:
   name: cifar100
   root: data
@@ -14,6 +14,7 @@ training:
   batch_size: 32
   loss: cross_entropy
   pretrained: false
+  mc_dropout_head_rate: 0.2
 uncertainty:
   method: mc_dropout
   mc_dropout_samples: 4

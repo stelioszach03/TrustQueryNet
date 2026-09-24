@@ -16,6 +16,10 @@ __pycache__/
 /artifacts/paper_figures/*
 !/artifacts/paper_figures/figure_manifest.json
 !/artifacts/paper_figures/overlap_report.json
+!/artifacts/cross-pixel-audit/
+!/artifacts/cross-pixel-audit/**
+!/artifacts/feature-repair-pilot/
+!/artifacts/feature-repair-pilot/**
 /artifacts/ablations/
 /artifacts/exports/
 /artifacts/paper_package/

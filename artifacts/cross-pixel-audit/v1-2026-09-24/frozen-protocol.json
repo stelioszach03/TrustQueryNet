@@ -1,0 +1,76 @@
+{
+  "base_commit": "f83e720936c8f55c6b32aa718ad65ea24ef6771f",
+  "canonical_pixels": "EXIF transpose, RGB, no ICC transform or resize; dimension-bound SHA256 using HAM pixel-audit v1 domain",
+  "clinical_identity_adjudication": false,
+  "dhash": "64-bit canonical RGB->L->9x8 BILINEAR left>right; radius4 includes zero and cross-prefix neighbors",
+  "freeze_scope": "Local pre-execution freeze; release follows execution",
+  "frozen_at_utc": "2026-09-24T20:56:36.636423+00:00",
+  "historical_dhash": "Raw decoder orientation, original bilinear definition; legacy prefix mode only for historical reconciliation",
+  "inputs": {
+    "dataset_license": "CC-BY-NC-4.0",
+    "external_lesion_or_patient_identifiers_available": false,
+    "external_mapped_images": 6191,
+    "external_official_names_and_sizes_match_drive_inventory": true,
+    "external_source_class_counts": {
+      "AK": 374,
+      "BCC": 975,
+      "BKL": 660,
+      "DF": 91,
+      "MEL": 1327,
+      "NV": 2495,
+      "SCC": 165,
+      "UNK": 2047,
+      "VASC": 104
+    },
+    "files_sha256": {
+      "ham_metadata": "e39478d4eb8e59991169c8f84f806222f8f6df9ce14c0ddc1e6bc0dbddcdfa6b",
+      "ham_receipt": "6b64c0dca66d779eee640009a54832cf2a706d15ac941f398f777bb368822fbb",
+      "historical_candidates": "1284f5855d7a7645c349484a81fbb80036075af09063d4ec28574a4951fec65c",
+      "isic_ground_truth": "2efa18419283a388080c97a02d2341de4fcb7fd696cf8d966f1534eed90155fe",
+      "isic_metadata": "1424022e92b6db4baae0b6e89bb7d4e71689a7ddaabc37c4922c92766dd69670",
+      "isic_receipt": "76bda0e8525d9aebf566e9e9036b680ce37a9a1a6471308b04ff1399d2ae6a9d",
+      "official_download": "d9637445ec2e1d65134df4c3a2a7ed911a3c7a7708a465db338258a511fd5e2e",
+      "splits": "cbd1058f68e8e32ffe538a2d96bba2b26e90c73d23072ef48a255adb685d886f"
+    },
+    "ham_images": 10015,
+    "historical_candidate_rows": 14185,
+    "historical_drive_image_byte_identity_proven": false,
+    "isic_images": 8238,
+    "official_archive_sha256": "080a86308719d0da651ef655498fcd7c41d441a43ea98e27add2e49add498162",
+    "official_archive_url": "https://isic-archive.s3.amazonaws.com/challenges/2019/ISIC_2019_Test_Input.zip",
+    "official_metadata_byte_identity_verified": true,
+    "split_validation": {
+      "available": true,
+      "group_ids_match_metadata": true,
+      "interpretation": "Recovered persisted split, referenced by archived configs; no original execution-time split checksum was recorded",
+      "metadata_lesion_groups_spanning_splits": 0,
+      "row_count": 10015,
+      "split_counts": {
+        "test": 1485,
+        "train": 7028,
+        "val": 1502
+      }
+    }
+  },
+  "maximum_candidate_pairs": 5000000,
+  "maximum_image_pixels": 50000000,
+  "maximum_wall_seconds": 900,
+  "protocol": "trustquery-cross-pixels-complete-radius-v1",
+  "publication": "Aggregate counts and receipt hashes only; no image identifiers or raw images",
+  "runtime": {
+    "architecture": "arm64",
+    "jpeg_decoder": "6.2",
+    "libjpeg_turbo": "3.1.4.1",
+    "pillow": "12.3.0",
+    "platform": "Darwin",
+    "python": "3.12.13"
+  },
+  "sha256": "975b0b911e616eaab1441e75459e196d3091fcd049443927178807af63c5f61e",
+  "source_sha256": {
+    "docs/CROSS_PIXEL_AUDIT_PROTOCOL_V1.md": "bd1ab83ec8f4f1f08e2059874544b6920c26021d148a4179473960338bb84b36",
+    "scripts/audit_cross_dataset_pixels.py": "233cda795073a43a4ab7f3830453225aced11227a2d2faa6bf029078902acb19",
+    "scripts/audit_ham_pixels.py": "97ad5f0da2638c82c8816358e4e8de220205b45b4529bfaaef0b7f589137d096",
+    "trustquerynet/overlap_hash_search.py": "26fc53d5856cf9be741d21d9574efd3971fdcba9e91c64e85d2cb281cfd7108c"
+  },
+  "training": false
+}

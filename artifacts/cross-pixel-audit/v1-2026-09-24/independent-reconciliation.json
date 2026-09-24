@@ -1,0 +1,17 @@
+{
+  "checked_at_utc": "2026-09-24T21:11:55.554954+00:00",
+  "independent_method": "Exhaustive blockwise NumPyuint64 XOR+bitwise_count over every10015x8238pair; matched exact candidate ID/distance set privately",
+  "compared_pairs": 82503570,
+  "radius": 4,
+  "matched_candidate_rows": 37712,
+  "distance_histogram": {
+    "0": 80,
+    "1": 714,
+    "2": 3221,
+    "3": 9752,
+    "4": 23945
+  },
+  "numpy_version": "2.5.3",
+  "all_private_artifact_hashes_match": true,
+  "images_or_ids_published": false
+}
