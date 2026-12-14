@@ -1,5 +1,7 @@
 # TrustQueryNet
 
+[Label repair results](artifacts/feature-repair-pilot/v1-2026-09-24/REPORT.md) · [Project timeline](TIMELINE.md) · [Portfolio](https://stelioszach.com/projects/#trustquerynet)
+
 An experimental image-classification pipeline for studying label repair, uncertainty and selective prediction. It compares trusted-label repair with no repair, a matched-budget random control and clean-label reference runs.
 
 **Status:** independent experimental project. The manuscript files are unpublished drafts, not peer-reviewed evidence. This is not a clinical tool.
