@@ -6,6 +6,12 @@ An experimental image-classification pipeline for studying label repair, uncerta
 
 **Status:** independent experimental project. The manuscript files are unpublished drafts, not peer-reviewed evidence. This is not a clinical tool.
 
+## Interactive companion
+
+[Explore the comparison](https://stelioszach.com/lab/trust/) · [Reproduce the analysis](https://github.com/stelioszach03/stelioszach-portfolio/tree/main/research/lab/eval)
+
+Across two seeds, BALD repaired 161 corrupt labels in 702 queries and random selection repaired 148. The extra repairs did not translate into a clear balanced-accuracy gain on the internal test. Compare seeds, cohorts and class weighting.
+
 ## What is implemented
 
 - Configurable `timm` backbones and PyTorch training, label-noise injection and data splits.
