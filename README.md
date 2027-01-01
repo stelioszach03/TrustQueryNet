@@ -8,6 +8,10 @@ An experimental image-classification pipeline for studying label repair, uncerta
 
 ## Interactive companion
 
+**[Compare flagged and retained images](https://stelioszach.com/projects/trustquerynet/)** · [Run locally](https://github.com/stelioszach03/stelioszach-portfolio/tree/main/research/projects#reproduce)
+
+Change the repair rule, predictor and metric to inspect the external evaluation by class and seed. A similarity flag alone cannot establish duplication.
+
 [Explore the comparison](https://stelioszach.com/lab/trust/) · [Reproduce the analysis](https://github.com/stelioszach03/stelioszach-portfolio/tree/main/research/lab/eval)
 
 Across two seeds, BALD repaired 161 corrupt labels in 702 queries and random selection repaired 148. The extra repairs did not translate into a clear balanced-accuracy gain on the internal test. Compare seeds, cohorts and class weighting.
