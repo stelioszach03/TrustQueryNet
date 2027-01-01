@@ -12,6 +12,10 @@ An experimental image-classification pipeline for studying label repair, uncerta
 
 Across two seeds, BALD repaired 161 corrupt labels in 702 queries and random selection repaired 148. The extra repairs did not translate into a clear balanced-accuracy gain on the internal test. Compare seeds, cohorts and class weighting.
 
+**[Decompose the accuracy gap](https://stelioszach.com/lab/trust/#extension)** · [Analysis and tests](https://github.com/stelioszach03/stelioszach-portfolio/tree/101ec78153cf15212ee89d3eff28790cf9def36d/research/lab/robust/evaluation)
+
+With BALD repair, 15.572 of the 15.875 percentage points separating internal and external accuracy came from within-class recall differences under the stated decomposition. The remaining 0.303 points came from class mix. These are descriptive contributions on two fixed cohorts.
+
 ## What is implemented
 
 - Configurable `timm` backbones and PyTorch training, label-noise injection and data splits.
