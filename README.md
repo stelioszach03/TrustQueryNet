@@ -6,6 +6,12 @@ An experimental image-classification pipeline for studying label repair, uncerta
 
 **Status:** independent experimental project. The manuscript files are unpublished drafts, not peer-reviewed evidence. This is not a clinical tool.
 
+## External benchmark on human annotations
+
+[Compare the seven review policies](https://stelioszach.com/projects/trustquerynet/benchmark/) · [Prediction before scoring](https://github.com/stelioszach03/stelioszach-portfolio/blob/81b858f8bba3b0519e3afbbabea0bda996f463d0/research/flagship/repair/PREDICTION.md) · [Code, data provenance and tests](https://github.com/stelioszach03/stelioszach-portfolio/tree/main/research/flagship/repair/)
+
+On CIFAR-100N with fixed ConvNeXt Tiny features and 2,500 reviews, high entropy corrected 681 fewer labels and yielded 121 more correct predictions than low given-label confidence. The paired accuracy gain was 1.21 percentage points [0.88, 1.55] over 10,000 test images. The [stability audit](https://stelioszach.com/projects/trustquerynet/benchmark/#stability) asks how many decisions are fixed before review ends. This is a separate, nonclinical extension of the label-selection question.
+
 ## Interactive companion
 
 **[Compare flagged and retained images](https://stelioszach.com/projects/trustquerynet/)** · [Run locally](https://github.com/stelioszach03/stelioszach-portfolio/tree/main/research/projects#reproduce)
